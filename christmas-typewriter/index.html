@@ -551,6 +551,7 @@
 
         <div class="action-stack">
           <button type="button" id="btnExportReceipt" class="primary">🧾 生成专属小票长图（发朋友）</button>
+          <button type="button" id="btnExportAnim" class="secondary">🎬 导出动画视频（WebM）</button>
           <div class="row-2">
             <button type="button" id="btnRetype" class="secondary">▶ 重新敲打动画</button>
             <button type="button" id="btnExport" class="secondary">🖼 保存 3:4 封面</button>
@@ -2073,7 +2074,14 @@
     lastNow = now;
     if (playing) {
       timeline += dt;
-      if (timeline > DURATION) {
+      if (timeline >= DURATION && animRecording) {
+        timeline = DURATION;
+        playing = false;
+        btnPlayPause.textContent = '▶ 播放';
+        btnPlayPause.classList.remove('active');
+        if (btnExportAnim) btnExportAnim.textContent = '● 录制收尾中…';
+        animStopTimer = setTimeout(stopAnimRecording, 150);
+      } else if (timeline > DURATION) {
         timeline = 0;
         lastTickStep = -1;
         stampedSoundDone = false;
@@ -2081,6 +2089,9 @@
       }
       scrubber.value = timeline.toFixed(2);
       timeReadout.textContent = `${timeline.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      if (animRecording && btnExportAnim) {
+        btnExportAnim.textContent = `● 录制中 ${Math.min(timeline, DURATION).toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      }
     }
     renderFrame(timeline);
     window.__setFrame = (t) => {
@@ -2231,8 +2242,16 @@
   function openSaveModal(dataUrl, filename, heading) {
     lastExportUrl = dataUrl;
     lastExportName = filename;
+    // Reset modal to image mode (in case a video was previewed before)
+    const prevVid = document.getElementById('modalVideo');
+    if (prevVid) { try { prevVid.pause(); } catch (_) {} prevVid.removeAttribute('src'); prevVid.style.display = 'none'; }
+    modalImg.style.display = '';
     modalImg.src = dataUrl;
     modalTitle.textContent = heading;
+    const tipEl = document.querySelector('.modal-tip');
+    if (tipEl) tipEl.textContent = '📱 手机 / 小红书端请长按下方图片保存到相册';
+    const dlBtn = document.getElementById('btnModalDownload');
+    if (dlBtn) dlBtn.textContent = '下载原图 PNG';
     saveModal.classList.add('open');
     // Also attempt direct download for desktop browsers
     try {
@@ -2242,6 +2261,112 @@
       link.click();
     } catch (_) {}
   }
+
+  // XHS_ANIM_BEGIN
+  // ---- Export animation as WebM (canvas.captureStream + MediaRecorder) ----
+  const btnExportAnim = document.getElementById('btnExportAnim');
+  let animRecording = false;
+  let animRecorder = null;
+  let animChunks = [];
+  let animStopTimer = null;
+
+  function pickAnimMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    for (const m of cands) {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return '';
+  }
+
+  function stopAnimRecording() {
+    if (!animRecording) return;
+    animRecording = false;
+    clearTimeout(animStopTimer);
+    try { if (animRecorder && animRecorder.state !== 'inactive') animRecorder.stop(); } catch (_) {}
+  }
+
+  function openVideoModal(blobUrl, filename, heading) {
+    lastExportUrl = blobUrl;
+    lastExportName = filename;
+    modalImg.style.display = 'none';
+    let vid = document.getElementById('modalVideo');
+    if (!vid) {
+      vid = document.createElement('video');
+      vid.id = 'modalVideo';
+      vid.className = 'modal-img';
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.muted = true;
+      vid.loop = true;
+      modalImg.parentNode.insertBefore(vid, modalImg);
+    }
+    vid.style.display = '';
+    vid.src = blobUrl;
+    modalTitle.textContent = heading;
+    const tipEl = document.querySelector('.modal-tip');
+    if (tipEl) tipEl.textContent = '🎬 动画已录制完成，点下方按钮保存 WebM 视频';
+    const dlBtn = document.getElementById('btnModalDownload');
+    if (dlBtn) dlBtn.textContent = '下载动画 WebM';
+    saveModal.classList.add('open');
+    try { vid.play().catch(() => {}); } catch (_) {}
+  }
+
+  if (btnExportAnim) btnExportAnim.onclick = () => {
+    if (animRecording) { stopAnimRecording(); return; }
+    const mime = pickAnimMime();
+    if (!mime || !canvas.captureStream) {
+      alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
+      return;
+    }
+    playing = false;
+    timeline = 0;
+    lastTickStep = -1;
+    stampedSoundDone = false;
+    scanSoundDone = false;
+    renderFrame(0);
+
+    let stream;
+    try { stream = canvas.captureStream(30); } catch (_) {
+      alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
+      return;
+    }
+    animChunks = [];
+    let rec;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    } catch (_) {
+      try { rec = new MediaRecorder(stream); } catch (e2) {
+        alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
+        return;
+      }
+    }
+    animRecorder = rec;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) animChunks.push(e.data); };
+    rec.onstop = () => {
+      animRecording = false;
+      if (btnExportAnim) { btnExportAnim.disabled = false; btnExportAnim.textContent = '🎬 导出动画视频（WebM）'; }
+      stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      playing = false;
+      btnPlayPause.textContent = '▶ 播放';
+      btnPlayPause.classList.remove('active');
+      const blob = new Blob(animChunks, { type: mime.split(';')[0] });
+      if (!blob.size) { alert('录制失败，请重试或改用系统录屏。'); return; }
+      const url = URL.createObjectURL(blob);
+      const ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      const fname = `christmas-typewriter-${(uiTo.value || 'card').toLowerCase()}.${ext}`;
+      openVideoModal(url, fname, '你的圣诞打字机动画');
+    };
+
+    animRecording = true;
+    btnExportAnim.disabled = true;
+    btnExportAnim.textContent = `● 录制中 0.0s / ${DURATION.toFixed(1)}s`;
+    playing = true;
+    btnPlayPause.textContent = '⏸ 暂停';
+    btnPlayPause.classList.add('active');
+    rec.start();
+  };
+  // XHS_ANIM_END
 
   document.getElementById('btnModalDownload').onclick = () => {
     if (!lastExportUrl) return;
