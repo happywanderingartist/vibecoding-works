@@ -3,519 +3,2514 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Vibe Coding Works · Arden 的手作工具集</title>
-<meta name="description" content="Arden 的个人 Vibe Coding 作品集：手搓的互动小工具，不用登录，打开就能用。" />
-<meta property="og:title" content="Vibe Coding Works · Arden 的手作工具集" />
-<meta property="og:description" content="手搓的小工具，放在网上给人用。第一件：《Last Christmas》无人圣诞打字机。" />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://happywanderingartist.github.io/vibecoding-works/assets/works/christmas-typewriter.jpg" />
+<title>圣诞打字机小票工坊 · Christmas Receipt Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English&family=VT323&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jhlst@3.0.0/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" rel="stylesheet" />
 <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
-    --paper: #F2EBDC;
-    --paper-deep: #E9E0CD;
-    --ink: #1B2F27;
-    --ink-soft: #46564E;
-    --muted: #7A837B;
-    --rule: rgba(27, 47, 39, 0.16);
-    --rule-strong: rgba(27, 47, 39, 0.32);
-    --red: #A8332A;
-    --red-deep: #7E241D;
-    --gold: #96703F;
-    --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Courier New", monospace;
-    --maxw: 1080px;
+    --bg-top: #183027;
+    --bg-bot: #0F1D17;
+    --card: rgba(247, 241, 229, 0.065);
+    --card-solid: #1B2F27;
+    --card-border: rgba(245, 239, 226, 0.14);
+    --input-bg: rgba(11, 22, 18, 0.45);
+    --cream: #F5EFE2;
+    --muted: rgba(245, 239, 226, 0.66);
+    --soft: rgba(245, 239, 226, 0.44);
+    --red: #B23A30;
+    --red-hover: #C4463B;
+    --pine: #2E5B49;
+    --pine-border: #558F78;
+    --gold: #D3A26A;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    background:
-      radial-gradient(circle at 12% 8%, rgba(255, 252, 244, 0.9) 0%, rgba(255, 252, 244, 0) 46%),
-      radial-gradient(circle at 88% 92%, rgba(201, 184, 150, 0.28) 0%, rgba(201, 184, 150, 0) 52%),
-      repeating-linear-gradient(0deg, rgba(27, 47, 39, 0.018) 0 1px, transparent 1px 4px),
-      var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.75;
+  html, body {
+    min-height: 100%;
+    background: radial-gradient(circle at 20% 0%, #244639 0%, var(--bg-top) 38%, var(--bg-bot) 100%);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
   }
-  ::selection { background: rgba(168, 51, 42, 0.18); }
-  a { color: inherit; }
-
-  .wrap {
-    max-width: var(--maxw);
+  .app-shell {
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 0 28px;
+    padding: 20px 18px 40px;
   }
-
-  /* ---------- top bar ---------- */
-  .topbar {
-    border-bottom: 1px solid var(--rule-strong);
-    padding: calc(16px + env(safe-area-inset-top, 0px)) 0 14px;
-  }
-  .topbar-in {
+  .top-brand {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .topbar-in .brand { color: var(--ink); font-weight: 700; letter-spacing: 0.2em; }
-  .topbar-in .brand i { font-style: normal; color: var(--red); }
-  .topbar-in .right { color: var(--muted); white-space: nowrap; }
-
-  /* ---------- hero ---------- */
-  .hero { padding: 84px 0 64px; }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 26px;
-  }
-  .kicker::before {
-    content: "";
-    width: 26px;
-    height: 1px;
-    background: var(--red);
-  }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(38px, 6.4vw, 76px);
-    line-height: 1.18;
-    letter-spacing: 0.01em;
-    max-width: 13em;
-  }
-  h1 em {
-    font-style: normal;
-    color: var(--red);
-  }
-  .hero-en {
-    margin-top: 22px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(16px, 2vw, 20px);
-    color: var(--gold);
-    letter-spacing: 0.02em;
-  }
-  .hero-lead {
-    margin-top: 34px;
-    max-width: 34em;
-    font-size: 16px;
-    color: var(--ink-soft);
-  }
-  .hero-meta {
-    margin-top: 44px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 34px;
-    padding-top: 18px;
-    border-top: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .hero-meta b { font-weight: 400; color: var(--ink-soft); }
-
-  /* ---------- section head ---------- */
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--ink);
-    margin-bottom: 46px;
-  }
-  .sec-head h2 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 22px;
-    letter-spacing: 0.06em;
-  }
-  .sec-head span {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* ---------- work card ---------- */
-  .work {
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 56px;
-    align-items: start;
-    padding-bottom: 72px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .work-figure {
-    position: relative;
-    display: block;
-    padding: 10px;
-    background: #FBF7EC;
-    border: 1px solid var(--rule-strong);
-    box-shadow: 0 24px 48px -22px rgba(27, 47, 39, 0.42), 0 2px 0 rgba(27, 47, 39, 0.06);
-    transform: rotate(-0.6deg);
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .work-figure:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 0 34px 60px -24px rgba(27, 47, 39, 0.5), 0 2px 0 rgba(27, 47, 39, 0.06);
-  }
-  .work-figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-  }
-  .work-no {
-    position: absolute;
-    top: -13px;
-    left: 18px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    padding: 4px 10px 3px;
-  }
-  .work-figure figcaption {
-    padding: 10px 4px 2px;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    text-transform: uppercase;
-    display: flex;
     justify-content: space-between;
     gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(245, 239, 226, 0.11);
   }
-
-  .work-info { padding-top: 6px; }
-  .work-tags {
+  .brand-title {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  .work-tags span {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    color: var(--red-deep);
-    border: 1px solid rgba(168, 51, 42, 0.34);
-    background: rgba(168, 51, 42, 0.055);
-    padding: 3px 9px;
-  }
-  .work-info h3 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(26px, 3.2vw, 36px);
-    line-height: 1.32;
-    letter-spacing: 0.01em;
-  }
-  .work-en {
-    margin-top: 8px;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 15px;
-    color: var(--gold);
-  }
-  .work-desc {
-    margin-top: 22px;
-    font-size: 15px;
-    color: var(--ink-soft);
-  }
-  .work-desc + .work-desc { margin-top: 12px; }
-
-  .spec {
-    margin-top: 26px;
-    border-top: 1px solid var(--rule);
-  }
-  .spec-row {
-    display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 14px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--rule);
-    font-size: 13.5px;
-  }
-  .spec-row dt {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    text-transform: uppercase;
-    padding-top: 2px;
-  }
-  .spec-row dd { color: var(--ink); }
-
-  .work-actions {
-    margin-top: 30px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px 22px;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
-    background: var(--ink);
-    color: var(--paper);
-    text-decoration: none;
+    flex-wrap: wrap;
+  }
+  .brand-title h1 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+  }
+  .brand-en {
+    font-family: "IM Fell English", Georgia, serif;
     font-size: 14px;
     letter-spacing: 0.08em;
-    padding: 13px 22px;
-    border: 1px solid var(--ink);
-    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    color: var(--gold);
   }
-  .btn:hover {
-    background: var(--red);
-    border-color: var(--red);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 22px -12px rgba(126, 36, 29, 0.7);
-  }
-  .btn .arrow { transition: transform 0.25s ease; }
-  .btn:hover .arrow { transform: translateX(4px); }
-  .work-actions small {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
+  .brand-badge {
+    font-family: "VT323", "Courier Prime", monospace;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    background: rgba(178, 58, 48, 0.28);
+    border: 1px solid rgba(196, 70, 59, 0.52);
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
 
-  /* ---------- next slot ---------- */
-  .next {
-    margin: 64px 0 0;
-    border: 1px dashed var(--rule-strong);
-    padding: 30px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-    background: rgba(251, 247, 236, 0.5);
-  }
-  .next .no {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--red);
-  }
-  .next p {
-    font-family: var(--serif);
-    font-size: 19px;
-    color: var(--ink-soft);
-  }
-  .next span.note {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* ---------- about / footer ---------- */
-  .about {
-    margin-top: 96px;
-    padding: 54px 0 44px;
-    border-top: 2px solid var(--ink);
+  .workspace {
     display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 28px 40px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 390px);
+    gap: 24px;
+    align-items: start;
   }
-  .about h4 {
-    font-family: var(--mono);
+
+  /* Left: Artwork Stage */
+  .stage-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 16px;
+  }
+  .canvas-frame {
+    width: 100%;
+    max-width: 520px;
+    padding: 8px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(245,239,226,0.12), rgba(245,239,226,0.03));
+    border: 1px solid rgba(245, 239, 226, 0.14);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
+  }
+  #artCanvas {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 13px;
+    display: block;
+    background: #254438;
+    cursor: crosshair;
+  }
+  .transport {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 8px 12px;
+  }
+  .transport button {
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .transport input[type="range"] {
+    flex: 1;
+    min-width: 60px;
+    accent-color: #C75247;
+    cursor: pointer;
+    height: 4px;
+  }
+  .time-readout {
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.16em;
     color: var(--muted);
-    text-transform: uppercase;
-    padding-top: 6px;
+    min-width: 68px;
+    text-align: right;
   }
-  .about p {
-    font-family: var(--serif);
-    font-size: 18px;
-    line-height: 1.9;
-    max-width: 30em;
-    color: var(--ink);
+  .stage-hint {
+    font-size: 11.5px;
+    color: var(--soft);
+    text-align: center;
   }
-  .about p + p {
-    margin-top: 14px;
-    font-family: var(--sans);
-    font-size: 14.5px;
-    color: var(--ink-soft);
+
+  /* Right: Customization Studio */
+  .studio-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
-  .footer {
-    border-top: 1px solid var(--rule);
-    padding: 22px 0 calc(30px + env(safe-area-inset-bottom, 0px));
+  .step-card {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .step-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.12em;
+    gap: 8px;
+  }
+  .step-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .step-num {
+    font-family: "VT323", "Courier Prime", monospace;
+    font-size: 15px;
+    color: var(--gold);
+    background: rgba(211, 162, 106, 0.14);
+    border: 1px solid rgba(211, 162, 106, 0.34);
+    border-radius: 6px;
+    padding: 0 6px;
+    line-height: 1.3;
+  }
+  .step-meta {
+    font-size: 11px;
     color: var(--muted);
-    text-transform: uppercase;
-  }
-  .footer a {
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .footer a:hover { color: var(--red); border-color: var(--red); }
-
-  /* ---------- reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-    .work-figure, .btn, .btn .arrow { transition: none; }
+    font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .wrap { padding: 0 20px; }
-    .hero { padding: 56px 0 44px; }
-    .work { grid-template-columns: 1fr; gap: 40px; }
-    .work-figure { max-width: 400px; margin: 0 auto; }
-    .about { grid-template-columns: 1fr; gap: 12px; }
-    .sec-head { margin-bottom: 34px; }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
   }
-  @media (max-width: 520px) {
-    .topbar-in { font-size: 10px; letter-spacing: 0.1em; }
-    .topbar-in .mid { display: none; }
-    .spec-row { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
-    .next { padding: 22px 18px; }
-    .hero-meta { flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    min-width: 0;
+    background: var(--input-bg);
+    border: 1px solid rgba(245, 239, 226, 0.14);
+    border-radius: 10px;
+    color: var(--cream);
+    padding: 9px 11px;
+    font-size: 13px;
+    font-family: "Courier Prime", ui-monospace, monospace;
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 86px;
+    line-height: 1.48;
+  }
+  .field input:focus, .field textarea:focus {
+    border-color: rgba(211, 162, 106, 0.72);
+    background: rgba(11, 22, 18, 0.65);
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  button {
+    appearance: none;
+    border: 1px solid var(--card-border);
+    background: rgba(245, 239, 226, 0.06);
+    color: var(--cream);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+  button:hover { background: rgba(245, 239, 226, 0.12); }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: linear-gradient(180deg, #BE4237 0%, #9E3027 100%);
+    border-color: #D45C50;
+    color: #FAF6ED;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(158, 48, 39, 0.34);
+  }
+  button.primary:hover { background: linear-gradient(180deg, #CA4A3E 0%, #AA352B 100%); }
+  button.secondary {
+    background: rgba(245, 239, 226, 0.11);
+    border-color: rgba(245, 239, 226, 0.22);
+    font-weight: 500;
+  }
+  button.active {
+    background: var(--pine);
+    border-color: var(--pine-border);
+    color: #FAF6ED;
+  }
+
+  /* Quick lyric presets */
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .preset-pill {
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 999px;
+    background: rgba(211, 162, 106, 0.1);
+    border: 1px solid rgba(211, 162, 106, 0.25);
+    color: #EAD2B3;
+  }
+  .preset-pill:hover {
+    background: rgba(211, 162, 106, 0.2);
+  }
+
+  /* Paper swatch grid */
+  .paper-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .paper-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 6px;
+    font-size: 11.5px;
+    border-radius: 12px;
+  }
+  .paper-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+  }
+  .swatch-cream { background: #F5EFE2; }
+  .swatch-lined { background: repeating-linear-gradient(180deg, #FAF6EC 0 5px, #C8D6CF 5px 6px); }
+  .swatch-kraft { background: #DFC9A4; }
+
+  /* Character 2x3 grid */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .char-grid .chip-btn {
+    padding: 8px 6px;
+    font-size: 12px;
+    border-radius: 11px;
+    text-align: center;
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+  .chip-btn.active {
+    background: var(--pine);
+    border-color: var(--pine-border);
+    color: #FAF6ED;
+    box-shadow: inset 0 0 0 1px rgba(245,239,226,0.16);
+  }
+  .limit-tip {
+    font-size: 11px;
+    color: var(--soft);
+    min-height: 15px;
+    transition: color 0.15s ease;
+  }
+  .limit-tip.warn { color: #F08B7E; }
+
+  /* Action Bar */
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .action-stack .primary {
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: 13px;
+  }
+
+  /* Save Preview Modal (Xiaohongshu / iOS long-press friendly!) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 16, 13, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(92vw, 400px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #1B2F27;
+    border: 1px solid rgba(245, 239, 226, 0.2);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  }
+  .modal-box h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .modal-tip {
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(211, 162, 106, 0.12);
+    border: 1px solid rgba(211, 162, 106, 0.28);
+    border-radius: 999px;
+    padding: 5px 12px;
+    text-align: center;
+  }
+  .modal-img {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    background: #254438;
+  }
+  .modal-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .app-shell { padding: 14px 12px 34px; }
+    .workspace { grid-template-columns: 1fr; gap: 16px; }
+    .stage-col { position: static; }
+    .canvas-frame, .transport { max-width: 440px; }
+    .brand-title h1 { font-size: 17px; }
   }
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <span class="brand">Arden<i>.</i></span>
-    <span class="mid">Vibe Coding Works</span>
-    <span class="right">Vol. 01 / 2026</span>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <section class="hero">
-    <div class="kicker">手作工具集 · Small Tools</div>
-    <h1>手搓的小工具，<br />放在网上<em>给人用</em>。</h1>
-    <p class="hero-en">Small tools, hand-coded &amp; given away.</p>
-    <p class="hero-lead">这里放我用手搓出来的小东西。大多关于纸、文字，和一点旧机器的声音。不用登录，不用下载，打开就能用。</p>
-    <div class="hero-meta">
-      <span>作者 <b>Arden</b></span>
-      <span>职业 <b>编辑 / 业余造物</b></span>
-      <span>状态 <b>持续更新中</b></span>
+<div class="app-shell">
+  <header class="top-brand">
+    <div class="brand-title">
+      <h1>圣诞打字机小票工坊</h1>
+      <span class="brand-en">Christmas Receipt Studio</span>
     </div>
-  </section>
+    <span class="brand-badge">NO.1225 · DIY</span>
+  </header>
 
-  <section aria-labelledby="works-title">
-    <div class="sec-head">
-      <h2 id="works-title">作品 / Works</h2>
-      <span>01 件在架 · 01 件在纸上</span>
-    </div>
+  <main class="workspace">
+    <!-- Left / Top: Live Interactive Canvas Stage -->
+    <section class="stage-col">
+      <div class="canvas-frame">
+        <canvas id="artCanvas" width="1080" height="1440" aria-label="无人圣诞打字机小票预览"></canvas>
+      </div>
+      <div class="transport">
+        <button id="btnPlayPause">▶ 播放</button>
+        <button id="btnReplay">↻ 重打</button>
+        <input id="scrubber" type="range" min="0" max="20" step="0.05" value="17.8" aria-label="动画进度" />
+        <span class="time-readout" id="timeReadout">17.8s / 20.0s</span>
+        <button id="btnSound" title="敲击音效开关" aria-label="敲击音效开关">🔇</button>
+      </div>
+      <p class="stage-hint">划过底部圣诞条形码可触发红光扫码 · 修改右侧文案实时预览</p>
+    </section>
 
-    <article class="work reveal">
-      <a class="work-figure" href="./christmas-typewriter/" aria-label="打开《Last Christmas》无人圣诞打字机">
-        <span class="work-no">NO. 01</span>
-        <img src="./assets/works/christmas-typewriter.jpg" width="1080" height="1440" alt="《Last Christmas》无人圣诞打字机：墨绿背景上，一台砖红色旧打字机正吐出印着圣诞树形状小票的纸卷" loading="lazy" />
-        <figcaption>
-          <span>Christmas Receipt Studio</span>
-          <span>3 : 4</span>
-        </figcaption>
-      </a>
-
-      <div class="work-info">
-        <div class="work-tags">
-          <span>互动小工具</span>
-          <span>Canvas 2D</span>
-          <span>可导出</span>
+    <!-- Right / Bottom: Friend-Friendly Customization Panel -->
+    <aside class="studio-col">
+      <!-- Step 1: Copy & Header -->
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">01</span>写下你的圣诞小票</div>
+          <span class="step-meta" id="charCounter">126 / 140</span>
         </div>
-        <h3>《Last Christmas》<br />无人圣诞打字机</h3>
-        <p class="work-en">A typewriter that prints your greeting as a Christmas tree.</p>
 
-        <p class="work-desc">一台在纸上敲出圣诞树的旧打字机。写下收件人、署名和一句祝福，文字会自动排成一棵树的形状，配上蜡笔涂鸦、条形码和热敏小票的撕边。</p>
-        <p class="work-desc">不用会设计，也不用装软件。填完三步，就能带走一张只属于你的圣诞小票。</p>
+        <div class="row-2">
+          <div class="field">
+            <label for="inpTitle">小票主标题</label>
+            <input id="inpTitle" type="text" maxlength="18" value="LAST CHRISTMAS" />
+          </div>
+          <div class="field">
+            <label for="inpFrom">右上角日期</label>
+            <input id="inpFrom" type="text" maxlength="16" value="DEC 2026" />
+          </div>
+        </div>
 
-        <dl class="spec">
-          <div class="spec-row"><dt>可定制</dt><dd>主标题 / 日期 / 收件人 / 署名 / 祝福语</dd></div>
-          <div class="spec-row"><dt>纸质</dt><dd>暖奶棉纸 · 细横线纸 · 牛皮麦秆</dd></div>
-          <div class="spec-row"><dt>角色</dt><dd>雪人、姜饼人、麋鹿、松树、圣诞老人、热红酒，六选三</dd></div>
-          <div class="spec-row"><dt>可导出</dt><dd>小票长图 / 3:4 封面 / 20 秒打字动画（WebM）</dd></div>
-        </dl>
+        <div class="row-2">
+          <div class="field">
+            <label for="inpTo">TO 收件人</label>
+            <input id="inpTo" type="text" maxlength="16" value="ARDEN" />
+          </div>
+          <div class="field">
+            <label for="inpSender">FROM 署名</label>
+            <input id="inpSender" type="text" maxlength="16" value="SANTA" />
+          </div>
+        </div>
 
-        <div class="work-actions">
-          <a class="btn" href="./christmas-typewriter/">打开打字机 <span class="arrow">→</span></a>
-          <small>手机 · 电脑均可 · 无需安装</small>
+        <div class="field">
+          <label for="inpMsg"><span>树形祝福 / 歌词（自动排成圣诞树）</span><span>中文限 70 字 · 英文限 140 字符</span></label>
+          <textarea id="inpMsg" maxlength="140">Last Christmas, I gave you my heart, But the very next day you gave it away. This year, To save me from tears, I'll give it to...</textarea>
+        </div>
+
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset-pill" data-title="LAST CHRISTMAS" data-msg="Last Christmas, I gave you my heart, But the very next day you gave it away. This year, To save me from tears, I'll give it to...">🎵 Last Christmas</button>
+          <button type="button" class="preset-pill" data-title="圣诞快乐" data-msg="雪落下来的时候，把今年所有温柔与热红酒的香气都折进这张小票里。愿你冬日平安喜乐，岁岁年年都有人陪你等第一场雪。">🎄 中文老宋体祝福</button>
+          <button type="button" class="preset-pill" data-title="MERRY CHRISTMAS" data-msg="Snow is falling softly tonight. May warm lights, mulled wine, and every tiny wish find their way right to your door this winter.">❄️ 英文暖心祝福</button>
         </div>
       </div>
-    </article>
 
-    <div class="next reveal">
-      <span class="no">NO. 02</span>
-      <p>下一件还在纸上。</p>
-      <span class="note">Coming slowly</span>
+      <!-- Step 2: Paper & Crayon Companions -->
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">02</span>挑纸质 &amp; 干蜡笔小角色</div>
+          <span class="step-meta" id="charCapLabel">3 / 3</span>
+        </div>
+
+        <div class="field">
+          <label>小票纸质</label>
+          <div class="paper-grid" id="paperChips">
+            <button type="button" class="paper-btn chip-btn active" data-paper="cream"><span class="paper-swatch swatch-cream"></span>暖奶棉纸</button>
+            <button type="button" class="paper-btn chip-btn" data-paper="lined"><span class="paper-swatch swatch-lined"></span>细横线纸</button>
+            <button type="button" class="paper-btn chip-btn" data-paper="kraft"><span class="paper-swatch swatch-kraft"></span>牛皮麦秆</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>蜡笔角色（限选 3 个）</span></label>
+          <div class="char-grid" id="charChips">
+            <button type="button" class="chip-btn active" data-char="snowman">⛄ 雪人</button>
+            <button type="button" class="chip-btn active" data-char="ginger">🍪 姜饼人</button>
+            <button type="button" class="chip-btn active" data-char="reindeer">🦌 麋鹿</button>
+            <button type="button" class="chip-btn" data-char="tree">🌲 小松树</button>
+            <button type="button" class="chip-btn" data-char="santa">🎅 圣诞老人</button>
+            <button type="button" class="chip-btn" data-char="wine">🍷 热红酒</button>
+          </div>
+          <div class="limit-tip" id="limitTip">点选可自由替换，保持 3 个排版最平衡</div>
+        </div>
+      </div>
+
+      <!-- Step 3: Barcode & Export -->
+      <div class="step-card">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">03</span>专属条形码 &amp; 保存</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>条形码元素</label>
+            <div class="chips" id="bcChips">
+              <button type="button" class="chip-btn active" data-bc="mix">混合</button>
+              <button type="button" class="chip-btn" data-bc="candy">拐杖</button>
+              <button type="button" class="chip-btn" data-bc="tree">松树</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inpCode">纪念编号</label>
+            <input id="inpCode" type="text" maxlength="16" value="2026 12 25" />
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" id="btnExportReceipt" class="primary">🧾 生成专属小票长图（发朋友）</button>
+          <button type="button" id="btnExportAnim" class="secondary">🎬 导出动画视频（WebM）</button>
+          <div class="row-2">
+            <button type="button" id="btnRetype" class="secondary">▶ 重新敲打动画</button>
+            <button type="button" id="btnExport" class="secondary">🖼 保存 3:4 封面</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- Mobile / Xiaohongshu In-App Save Modal -->
+<div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h2 id="modalTitle">你的圣诞小票已生成</h2>
+    <div class="modal-tip">📱 手机 / 小红书端请长按下方图片保存到相册</div>
+    <img id="modalImg" class="modal-img" alt="生成的圣诞小票图片" />
+    <div class="modal-actions">
+      <button type="button" id="btnModalDownload" class="primary">下载原图 PNG</button>
+      <button type="button" id="btnModalClose" class="secondary">继续修改</button>
     </div>
-  </section>
-
-  <section class="about" aria-label="关于">
-    <h4>关于 / About</h4>
-    <div>
-      <p>Arden，编辑。白天看稿，晚上写点不务正业的小程序。</p>
-      <p>这些工具都免费，也都简单。如果你用它们做出了什么，欢迎告诉我一声。</p>
-    </div>
-  </section>
-
-</main>
-
-<footer class="wrap footer">
-  <span>© 2026 Arden · Vibe Coding Works</span>
-  <a href="https://github.com/happywanderingartist/vibecoding-works" target="_blank" rel="noopener">GitHub / 源码</a>
-</footer>
+  </div>
+</div>
 
 <script>
-  (function () {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('in'); });
+(() => {
+  const canvas = document.getElementById('artCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080;
+  const H = 1440;
+  const DURATION = 20.0;
+
+  // Palette locked to Scheme #1 (80/15/5 ratio, low-saturation matte fibrous craft)
+  const COL = {
+    bgDark: '#1F3A2F',
+    bgMid: '#254438',
+    bgLight: '#2D5244',
+    paper: '#F5EFE2',
+    paperEdge: '#E8DFCC',
+    inkDark: '#263830',
+    inkChar: '#2D2924',
+    redBody: '#A0332A',
+    redDark: '#75211B',
+    redHi: '#BD4C42',
+    redInk: '#A8322A',
+    pineInk: '#244B3C',
+    caramel: '#B57449',
+    creamKey: '#F6F0E4',
+    creamKeySide: '#D5C9B3',
+  };
+
+  // Seeded deterministic PRNG (zero accidental flicker)
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Offscreen distressed vintage pine-green fibrous background (cached once)
+  const bgCanvas = document.createElement('canvas');
+  bgCanvas.width = W;
+  bgCanvas.height = H;
+  const bctx = bgCanvas.getContext('2d');
+
+  (function buildDistressedPineBg() {
+    const r = rng(12252026);
+    const grad = bctx.createRadialGradient(W * 0.5, H * 0.36, 90, W * 0.5, H * 0.52, H * 0.72);
+    grad.addColorStop(0, COL.bgLight);
+    grad.addColorStop(0.55, COL.bgMid);
+    grad.addColorStop(1, COL.bgDark);
+    bctx.fillStyle = grad;
+    bctx.fillRect(0, 0, W, H);
+
+    // Subtle organic tonal paper clouds
+    for (let i = 0; i < 36; i++) {
+      const cx = r() * W, cy = r() * H, rad = 110 + r() * 260;
+      const g = bctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, r() > 0.5 ? 'rgba(245, 239, 226, 0.032)' : 'rgba(12, 24, 18, 0.075)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g;
+      bctx.beginPath();
+      bctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      bctx.fill();
+    }
+
+    // Weathered screenprint grain flecks (matching image_a26d08.jpg worn warmth)
+    for (let i = 0; i < 4800; i++) {
+      const x = r() * W, y = r() * H, s = 0.8 + r() * 2.0;
+      bctx.fillStyle = r() > 0.42
+        ? `rgba(245, 239, 226, ${(0.015 + r() * 0.055).toFixed(3)})`
+        : `rgba(10, 22, 16, ${(0.03 + r() * 0.07).toFixed(3)})`;
+      bctx.fillRect(x, y, s, s);
+    }
+
+    // Delicate worn print scratches & organic fibers
+    for (let i = 0; i < 240; i++) {
+      const x = r() * W, y = r() * H;
+      const len = 8 + r() * 44;
+      const a = (r() - 0.5) * 0.45 + (r() > 0.5 ? 0 : Math.PI * 0.5);
+      bctx.strokeStyle = r() > 0.35
+        ? `rgba(245, 239, 226, ${(0.025 + r() * 0.045).toFixed(3)})`
+        : `rgba(10, 22, 16, ${(0.04 + r() * 0.06).toFixed(3)})`;
+      bctx.lineWidth = 0.7 + r() * 1.1;
+      bctx.beginPath();
+      bctx.moveTo(x, y);
+      bctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+      bctx.stroke();
+    }
+
+    // Soft diagonal warm winter light beam across pine background for tactile depth
+    const beam = bctx.createLinearGradient(80, 0, 820, 1180);
+    beam.addColorStop(0, 'rgba(245, 239, 226, 0.08)');
+    beam.addColorStop(0.45, 'rgba(245, 239, 226, 0.025)');
+    beam.addColorStop(1, 'rgba(10, 22, 16, 0.14)');
+    bctx.fillStyle = beam;
+    bctx.fillRect(0, 0, W, H);
+
+    // Delicate worn edge vignette & framing specks
+    const vig = bctx.createRadialGradient(W * 0.5, H * 0.48, 320, W * 0.5, H * 0.5, 840);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(8, 18, 13, 0.34)');
+    bctx.fillStyle = vig;
+    bctx.fillRect(0, 0, W, H);
+
+    // Subtle matte gold background starburst accents (inspired by image_a26d41.jpg)
+    drawMatteStarburst(bctx, 126, 230, 88, 'rgba(194, 138, 82, 0.26)');
+    drawMatteStarburst(bctx, 954, 495, 70, 'rgba(245, 239, 226, 0.15)');
+    drawMatteStarburst(bctx, 114, 755, 50, 'rgba(245, 239, 226, 0.13)');
+  })();
+
+  function drawMatteStarburst(c, cx, cy, rOuter, color) {
+    c.save();
+    c.translate(cx, cy);
+    c.fillStyle = color;
+    c.beginPath();
+    const spikes = 8;
+    for (let i = 0; i < spikes * 2; i++) {
+      const a = (i * Math.PI) / spikes - Math.PI / 2;
+      const rad = i % 2 === 0 ? (i % 4 === 0 ? rOuter : rOuter * 0.78) : rOuter * 0.18;
+      if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  // Reusable cream cotton grain pattern for the paper roll
+  const paperGrain = document.createElement('canvas');
+  paperGrain.width = 180;
+  paperGrain.height = 180;
+  const pgctx = paperGrain.getContext('2d');
+  (function buildPaperGrain() {
+    const r = rng(88421);
+    for (let i = 0; i < 900; i++) {
+      pgctx.fillStyle = r() > 0.45
+        ? `rgba(145, 118, 82, ${(0.02 + r() * 0.055).toFixed(3)})`
+        : `rgba(255, 252, 244, ${(0.08 + r() * 0.1).toFixed(3)})`;
+      pgctx.fillRect(r() * 180, r() * 180, 1 + r() * 1.4, 1 + r() * 1.4);
+    }
+    for (let i = 0; i < 42; i++) {
+      const x = r() * 180, y = r() * 180, a = r() * Math.PI * 2, l = 4 + r() * 13;
+      pgctx.strokeStyle = `rgba(148, 112, 74, ${(0.05 + r() * 0.07).toFixed(3)})`;
+      pgctx.lineWidth = 0.85;
+      pgctx.beginPath();
+      pgctx.moveTo(x, y);
+      pgctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+      pgctx.stroke();
+    }
+  })();
+  const paperGrainPat = ctx.createPattern(paperGrain, 'repeat');
+
+  // Procedural dry wax-crayon / colored-pencil stroke (image_a26d41.jpg texture!)
+  function crayonLine(c, x1, y1, x2, y2, color, width, seed, progress = 1) {
+    if (progress <= 0) return;
+    const r = rng(seed);
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const steps = Math.max(4, Math.ceil(len / 8));
+    const maxStep = Math.ceil(steps * Math.min(1, progress));
+    c.save();
+    c.strokeStyle = color;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    for (let pass = 0; pass < 2; pass++) {
+      c.globalAlpha = pass === 0 ? 0.92 : 0.42;
+      c.lineWidth = width * (pass === 0 ? 1 : 0.65);
+      c.beginPath();
+      for (let i = 0; i <= maxStep; i++) {
+        const t = i / steps;
+        const jx = (r() - 0.5) * (2.2 + pass * 1.5);
+        const jy = (r() - 0.5) * (2.2 + pass * 1.5);
+        const px = x1 + (x2 - x1) * t + jx;
+        const py = y1 + (y2 - y1) * t + jy;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function crayonPoly(c, pts, color, width, seed, close = true, progress = 1) {
+    const total = close ? pts.length : pts.length - 1;
+    const scaled = progress * total;
+    for (let i = 0; i < total; i++) {
+      const p0 = pts[i];
+      const p1 = pts[(i + 1) % pts.length];
+      const seg = Math.max(0, Math.min(1, scaled - i));
+      if (seg > 0) crayonLine(c, p0[0], p0[1], p1[0], p1[1], color, width, seed + i * 31, seg);
+    }
+  }
+
+  function crayonCircle(c, cx, cy, rad, color, width, seed, fill = false, progress = 1) {
+    if (progress <= 0) return;
+    const r = rng(seed);
+    const segs = 18;
+    const maxI = Math.ceil(segs * Math.min(1, progress));
+    c.save();
+    if (fill && progress > 0.35) {
+      c.fillStyle = color;
+      c.globalAlpha = 0.22 * Math.min(1, (progress - 0.35) / 0.45);
+      c.beginPath();
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const rr = rad + (r() - 0.5) * 2.6;
+        if (i === 0) c.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+        else c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      }
+      c.closePath();
+      c.fill();
+    }
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.lineCap = 'round';
+    c.globalAlpha = 0.9;
+    c.beginPath();
+    for (let i = 0; i <= maxI; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const rr = rad + (r() - 0.5) * 2.8;
+      if (i === 0) c.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      else c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    c.stroke();
+    c.restore();
+  }
+
+  // 4 Dry-crayon hand-drawn Christmas mini-illustrations (8fps stop-motion seed!)
+  function drawCrayonTree(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    // Pine hatch body lines
+    const tiers = [
+      [cx, cy - 42*s, cx - 22*s, cy - 12*s, cx + 22*s, cy - 12*s],
+      [cx, cy - 22*s, cx - 30*s, cy + 12*s, cx + 30*s, cy + 12*s],
+      [cx, cy - 2*s,  cx - 38*s, cy + 34*s, cx + 38*s, cy + 34*s],
+    ];
+    for (let i = 0; i < tiers.length; i++) {
+      const [ax, ay, bx, by, dx, dy] = tiers[i];
+      const p = Math.max(0, Math.min(1, prog * 1.4 - i * 0.16));
+      crayonPoly(c, [[ax, ay], [dx, dy], [bx, by]], COL.pineInk, 3.2, seed + i * 19, true, p);
+      // Crayon diagonal hatch fill
+      if (p > 0.35) {
+        c.save();
+        for (let h = 0; h < 5; h++) {
+          const f = (h + 0.5) / 5;
+          const lx = bx + (dx - bx) * f;
+          crayonLine(c, ax + (lx - ax) * 0.45, ay + (by - ay) * 0.42, lx, by - 2, COL.pineInk, 2.1, seed + 100 + i * 7 + h, p);
+        }
+        c.restore();
+      }
+    }
+    // Trunk
+    crayonLine(c, cx - 5*s, cy + 35*s, cx - 5*s, cy + 48*s, COL.caramel, 3.5, seed + 201, prog);
+    crayonLine(c, cx + 5*s, cy + 35*s, cx + 5*s, cy + 48*s, COL.caramel, 3.5, seed + 202, prog);
+    // Warm gold star & 3 red crayon baubles
+    if (prog > 0.55) {
+      drawMiniStar(c, cx, cy - 49*s, 8.5*s, COL.caramel);
+      const orbs = [[cx - 10*s, cy - 4*s], [cx + 12*s, cy + 16*s], [cx - 14*s, cy + 25*s]];
+      orbs.forEach(([ox, oy], idx) => crayonCircle(c, ox, oy, 4.2*s, COL.redInk, 3.2, seed + 300 + idx, true, 1));
+    }
+  }
+
+  function drawCrayonGingerbread(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    crayonCircle(c, cx, cy - 22*s, 14*s, COL.caramel, 3.5, seed + 1, true, prog);
+    // Arms & torso & legs sketchy crayon strokes
+    crayonLine(c, cx - 26*s, cy - 2*s, cx + 26*s, cy - 2*s, COL.caramel, 6.5*s, seed + 10, prog);
+    crayonLine(c, cx, cy - 8*s, cx, cy + 18*s, COL.caramel, 10*s, seed + 12, prog);
+    crayonLine(c, cx - 6*s, cy + 16*s, cx - 15*s, cy + 36*s, COL.caramel, 6.2*s, seed + 14, prog);
+    crayonLine(c, cx + 6*s, cy + 16*s, cx + 15*s, cy + 36*s, COL.caramel, 6.2*s, seed + 16, prog);
+    // Outer outline warmth
+    crayonCircle(c, cx, cy - 22*s, 14*s, '#7E4D2E', 2.4, seed + 22, false, prog);
+    if (prog > 0.6) {
+      c.save();
+      c.fillStyle = COL.paper;
+      c.beginPath();
+      c.arc(cx - 5*s, cy - 25*s, 2.2*s, 0, Math.PI * 2);
+      c.arc(cx + 5*s, cy - 25*s, 2.2*s, 0, Math.PI * 2);
+      c.arc(cx, cy + 2*s, 2.6*s, 0, Math.PI * 2);
+      c.arc(cx, cy + 12*s, 2.6*s, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = COL.paper;
+      c.lineWidth = 2.0;
+      c.beginPath();
+      c.arc(cx, cy - 20*s, 5.5*s, 0.25, Math.PI - 0.25);
+      c.stroke();
+      c.restore();
+    }
+  }
+
+  function drawCrayonSnowman(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    crayonCircle(c, cx, cy - 20*s, 13*s, COL.inkChar, 2.6, seed + 1, false, prog);
+    crayonCircle(c, cx, cy + 11*s, 20*s, COL.inkChar, 2.8, seed + 2, false, prog);
+    // Pine green crayon scarf
+    crayonLine(c, cx - 15*s, cy - 6*s, cx + 16*s, cy - 5*s, COL.pineInk, 6.2*s, seed + 10, prog);
+    crayonLine(c, cx + 9*s, cy - 4*s, cx + 13*s, cy + 15*s, COL.pineInk, 5.2*s, seed + 11, prog);
+    if (prog > 0.55) {
+      // Carrot nose
+      crayonLine(c, cx + 2*s, cy - 20*s, cx + 16*s, cy - 17*s, '#CC6432', 4.0*s, seed + 20, 1);
+      c.fillStyle = COL.inkChar;
+      c.beginPath();
+      c.arc(cx - 4.5*s, cy - 23*s, 2.1*s, 0, Math.PI * 2);
+      c.arc(cx + 4.5*s, cy - 23*s, 2.1*s, 0, Math.PI * 2);
+      c.arc(cx, cy + 6*s, 2.1*s, 0, Math.PI * 2);
+      c.arc(cx, cy + 16*s, 2.1*s, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+
+  function drawCrayonReindeer(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    // Simple Nordic side-profile reindeer body + legs + neck + snout
+    crayonLine(c, cx - 18*s, cy + 12*s, cx + 12*s, cy + 10*s, COL.caramel, 10*s, seed + 1, prog);
+    crayonLine(c, cx + 10*s, cy + 10*s, cx + 16*s, cy - 16*s, COL.caramel, 7*s, seed + 2, prog);
+    crayonLine(c, cx + 14*s, cy - 16*s, cx + 28*s, cy - 14*s, COL.caramel, 5.5*s, seed + 3, prog);
+    // Legs
+    crayonLine(c, cx - 14*s, cy + 14*s, cx - 18*s, cy + 34*s, COL.caramel, 3.2*s, seed + 4, prog);
+    crayonLine(c, cx + 9*s, cy + 12*s, cx + 12*s, cy + 34*s, COL.caramel, 3.2*s, seed + 5, prog);
+    // Antlers
+    if (prog > 0.45) {
+      crayonLine(c, cx + 12*s, cy - 20*s, cx + 6*s, cy - 38*s, '#6E4731', 2.4, seed + 10, prog);
+      crayonLine(c, cx + 10*s, cy - 28*s, cx + 2*s, cy - 31*s, '#6E4731', 2.0, seed + 11, prog);
+      crayonLine(c, cx + 18*s, cy - 21*s, cx + 23*s, cy - 39*s, '#6E4731', 2.4, seed + 12, prog);
+      crayonLine(c, cx + 21*s, cy - 30*s, cx + 29*s, cy - 33*s, '#6E4731', 2.0, seed + 13, prog);
+      // Tiny red berry nose!
+      crayonCircle(c, cx + 30*s, cy - 14*s, 3.3*s, COL.redInk, 3.2, seed + 20, true, 1);
+      c.fillStyle = COL.inkChar;
+      c.beginPath();
+      c.arc(cx + 18*s, cy - 17*s, 1.9*s, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+
+  function drawCrayonSanta(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    // Cozy brick-red triangle hat + cream brim & pom-pom
+    crayonPoly(c, [[cx, cy - 42*s], [cx + 22*s, cy - 12*s], [cx - 22*s, cy - 12*s]], COL.redInk, 3.8, seed + 1, true, prog);
+    crayonLine(c, cx - 14*s, cy - 16*s, cx + 2*s, cy - 36*s, COL.redInk, 3.2, seed + 2, prog);
+    crayonLine(c, cx - 4*s, cy - 16*s, cx + 12*s, cy - 26*s, COL.redInk, 3.2, seed + 3, prog);
+    // Cream hat brim + pom
+    crayonLine(c, cx - 24*s, cy - 11*s, cx + 24*s, cy - 11*s, COL.paper, 8.5*s, seed + 4, prog);
+    crayonCircle(c, cx + 2*s, cy - 44*s, 5.5*s, COL.paper, 4.2, seed + 5, true, prog);
+    // Face & fluffy beard sketched in charcoal crayon
+    crayonCircle(c, cx, cy + 4*s, 17*s, COL.inkChar, 2.5, seed + 6, false, prog);
+    crayonPoly(c, [[cx - 19*s, cy + 6*s], [cx - 14*s, cy + 28*s], [cx, cy + 36*s], [cx + 14*s, cy + 28*s], [cx + 19*s, cy + 6*s]], COL.inkChar, 2.4, seed + 7, false, prog);
+    if (prog > 0.55) {
+      c.fillStyle = COL.inkChar;
+      c.beginPath();
+      c.arc(cx - 6*s, cy - 1*s, 2.1*s, 0, Math.PI * 2);
+      c.arc(cx + 6*s, cy - 1*s, 2.1*s, 0, Math.PI * 2);
+      c.fill();
+      crayonCircle(c, cx, cy + 5*s, 4.2*s, COL.redInk, 3.2, seed + 12, true, 1);
+    }
+  }
+
+  function drawCrayonMulledWine(c, cx, cy, s, seed, prog) {
+    if (prog <= 0) return;
+    // Steaming mug of spiced mulled wine
+    crayonPoly(c, [[cx - 18*s, cy - 12*s], [cx + 18*s, cy - 12*s], [cx + 16*s, cy + 26*s], [cx - 16*s, cy + 26*s]], COL.redInk, 3.6, seed + 1, true, prog);
+    // Diagonal mulled-wine crayon hatch fill
+    for (let i = 0; i < 4; i++) {
+      crayonLine(c, cx - 13*s, cy - 2*s + i * 7*s, cx + 13*s, cy - 5*s + i * 7*s, COL.redInk, 3.0, seed + 10 + i, prog);
+    }
+    // Mug handle
+    crayonPoly(c, [[cx + 18*s, cy - 3*s], [cx + 28*s, cy - 1*s], [cx + 28*s, cy + 16*s], [cx + 17*s, cy + 19*s]], COL.redInk, 3.0, seed + 18, false, prog);
+    if (prog > 0.5) {
+      // Cinnamon stick peeking out + tiny star anise dot
+      crayonLine(c, cx + 4*s, cy - 12*s, cx + 14*s, cy - 34*s, COL.caramel, 4.2*s, seed + 22, 1);
+      // Orange slice half-wheel rim
+      crayonCircle(c, cx - 6*s, cy - 13*s, 7.5*s, '#CC6432', 2.8, seed + 24, true, 1);
+      // Rising steam curls
+      crayonLine(c, cx - 8*s, cy - 26*s, cx - 4*s, cy - 42*s, 'rgba(38,56,48,0.5)', 2.0, seed + 30, 1);
+      crayonLine(c, cx + 2*s, cy - 29*s, cx + 5*s, cy - 44*s, 'rgba(38,56,48,0.45)', 1.9, seed + 31, 1);
+    }
+  }
+
+  function drawMiniStar(c, cx, cy, rOuter, color) {
+    c.save();
+    c.translate(cx, cy);
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      const rad = i % 2 === 0 ? rOuter : rOuter * 0.44;
+      if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  // Serrated blunt-rounded stamp paper top edge (inspired by image_a26d08.jpg)
+  function traceSerratedPaper(c, x, y, w, h, seed) {
+    const r = rng(seed);
+    const toothW = 24;
+    const count = Math.floor(w / toothW);
+    const realTW = w / count;
+
+    c.beginPath();
+    c.moveTo(x, y + 10);
+    for (let i = 0; i < count; i++) {
+      const sx = x + i * realTW;
+      const peakH = 1 + (r() - 0.5) * 3.5;
+      const midY = y + 11 + (r() - 0.5) * 2.5;
+      c.quadraticCurveTo(sx + realTW * 0.25, peakH + y, sx + realTW * 0.5, peakH + y);
+      c.quadraticCurveTo(sx + realTW * 0.75, midY, sx + realTW, midY);
+    }
+    c.lineTo(x + w, y + h);
+    c.lineTo(x, y + h);
+    c.closePath();
+  }
+
+  // Double-serrated tear-off receipt path (blunt-rounded teeth on BOTH top & bottom edges!)
+  function traceDoubleSerratedPaper(c, x, y, w, h, seed) {
+    const rTop = rng(seed);
+    const rBot = rng(seed + 709);
+    const toothW = 24;
+    const count = Math.floor(w / toothW);
+    const realTW = w / count;
+
+    c.beginPath();
+    // Top serrated edge (left -> right)
+    c.moveTo(x, y + 10);
+    for (let i = 0; i < count; i++) {
+      const sx = x + i * realTW;
+      const peakH = 1 + (rTop() - 0.5) * 3.5;
+      const midY = y + 11 + (rTop() - 0.5) * 2.5;
+      c.quadraticCurveTo(sx + realTW * 0.25, peakH + y, sx + realTW * 0.5, peakH + y);
+      c.quadraticCurveTo(sx + realTW * 0.75, midY, sx + realTW, midY);
+    }
+    // Right straight edge down to bottom teeth baseline
+    c.lineTo(x + w, y + h - 10);
+    // Bottom serrated edge (right -> left)
+    for (let i = count - 1; i >= 0; i--) {
+      const sx = x + i * realTW;
+      const peakY = y + h - 1 + (rBot() - 0.5) * 3.5;
+      const midY = y + h - 11 + (rBot() - 0.5) * 2.5;
+      c.quadraticCurveTo(sx + realTW * 0.75, peakY, sx + realTW * 0.5, peakY);
+      c.quadraticCurveTo(sx + realTW * 0.25, midY, sx, midY);
+    }
+    c.closePath();
+  }
+
+  // Pre-rendered thermal-receipt / worn-ribbon mottle knockout mask (256x256 tile)
+  const thermalMaskCanvas = document.createElement('canvas');
+  thermalMaskCanvas.width = 256;
+  thermalMaskCanvas.height = 256;
+  const tmCtx = thermalMaskCanvas.getContext('2d');
+  (function buildThermalMask() {
+    const r = rng(90421);
+    // Faint horizontal thermal printhead micro-scanlines (uneven heat lines)
+    for (let y = 0; y < 256; y += 2) {
+      const bandA = r() < 0.34 ? (0.09 + r() * 0.16) : (0.02 + r() * 0.05);
+      tmCtx.fillStyle = `rgba(0,0,0,${bandA.toFixed(3)})`;
+      tmCtx.fillRect(0, y, 256, 1);
+    }
+    // Organic paper-fiber micro-speckles (ink skips on textured cotton/thermal paper)
+    for (let i = 0; i < 2400; i++) {
+      const sx = r() * 256;
+      const sy = r() * 256;
+      const sw = 0.8 + r() * 2.1;
+      const sh = 0.7 + r() * 1.4;
+      const sa = 0.18 + r() * 0.48;
+      tmCtx.fillStyle = `rgba(0,0,0,${sa.toFixed(3)})`;
+      tmCtx.fillRect(sx, sy, sw, sh);
+    }
+    // Soft uneven ribbon/thermal fade patches
+    for (let i = 0; i < 42; i++) {
+      const px = r() * 256;
+      const py = r() * 256;
+      const rad = 10 + r() * 24;
+      const g = tmCtx.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, `rgba(0,0,0,${(0.14 + r() * 0.16).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      tmCtx.fillStyle = g;
+      tmCtx.beginPath();
+      tmCtx.arc(px, py, rad, 0, Math.PI * 2);
+      tmCtx.fill();
+    }
+  })();
+
+  // Offscreen text layer so thermal mottling only distresses printed ink, not paper background
+  const textLayerCanvas = document.createElement('canvas');
+  textLayerCanvas.width = W;
+  textLayerCanvas.height = H;
+  const tlCtx = textLayerCanvas.getContext('2d');
+  const thermalMaskPat = tlCtx.createPattern(thermalMaskCanvas, 'repeat');
+
+  const CJK_RE = /[\u3000-\u303F\u3400-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
+  function getCharFont(ch, size, style) {
+    const isCJK = CJK_RE.test(ch);
+    if (isCJK) {
+      const cjkSize = style === 'display' ? size + 2 : (style === 'receipt' ? Math.round(size * 0.82) : size + 1.5);
+      return `400 ${cjkSize}px "KingHwa_OldSong", "Noto Serif CJK SC", "Songti SC", "STSong", serif`;
+    }
+    if (style === 'display') {
+      return `700 ${size}px "IM FELL English", "Playfair Display", Georgia, serif`;
+    }
+    if (style === 'receipt') {
+      return `400 ${size}px "VT323", "Courier Prime", monospace`;
+    }
+    return `700 ${size}px "Courier Prime", "Courier", monospace`;
+  }
+
+  function measureStyledText(c, str, size, style = 'mono', letterSpacing = 0) {
+    if (!str) return 0;
+    c.save();
+    const chars = Array.from(str);
+    let total = 0;
+    for (let i = 0; i < chars.length; i++) {
+      c.font = getCharFont(chars[i], size, style);
+      total += c.measureText(chars[i]).width;
+      if (i < chars.length - 1) total += letterSpacing;
+    }
+    c.restore();
+    return total;
+  }
+
+  // Distressed vintage typewriter & thermal-receipt ink print helper
+  // CJK characters automatically use 京华老宋体 (KingHwa_OldSong); Latin uses IM FELL / VT323 / Courier Prime
+  function printText(c, str, x, y, color = COL.inkChar, align = 'left', size = 26, style = 'mono', letterSpacing = 0) {
+    if (!str) return;
+    c.save();
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+
+    const chars = Array.from(str);
+    const fonts = chars.map(ch => getCharFont(ch, size, style));
+    const widths = chars.map((ch, idx) => {
+      c.font = fonts[idx];
+      return c.measureText(ch).width;
+    });
+    const totalW = widths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * letterSpacing;
+    let curX = align === 'center' ? x - totalW / 2 : (align === 'right' ? x - totalW : x);
+
+    // Deterministic per-character strike jitter & ink density variation (authentic ribbon/thermal look)
+    const baseSeed = Math.floor(Math.abs(y * 13 + x * 3 + size * 7));
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      c.font = fonts[i];
+      const cr = rng(baseSeed + i * 71 + ch.charCodeAt(0) * 19);
+      const jx = (cr() - 0.5) * 0.7;
+      const jy = (cr() - 0.5) * 1.1;
+      const density = 0.76 + cr() * 0.22;
+
+      // Subtle warm thermal/ribbon ink bleed halo
+      c.fillStyle = color;
+      c.globalAlpha = 0.20 * density;
+      c.fillText(ch, curX + jx + 0.85, y + jy + 0.45);
+      // Primary strike (slight ink-body reinforcement for thin Songti horizontals)
+      c.globalAlpha = density;
+      c.fillText(ch, curX + jx, y + jy);
+      if (CJK_RE.test(ch)) {
+        c.globalAlpha = density * 0.42;
+        c.fillText(ch, curX + jx + 0.35, y + jy + 0.2);
+      }
+      // Occasional double-strike micro-shadow on heavy keys
+      if (cr() > 0.62) {
+        c.globalAlpha = 0.16;
+        c.fillText(ch, curX + jx - 0.5, y + jy + 0.35);
+      }
+      curX += widths[i] + letterSpacing;
+    }
+    c.restore();
+  }
+
+  // Signature Christmas barcode (candy canes + mini pine trees + ribbon bows!)
+  function drawChristmasBarcode(c, cx, cy, w, h, progress, scanXNorm, style = 'mix', codeText = '2026 12 25', senderText = 'SANTA') {
+    if (progress <= 0) return;
+    const startX = cx - w / 2;
+    const topY = cy - h / 2;
+    const pattern = style === 'candy' ? [
+      { type: 'bar', w: 5, col: COL.redInk }, { type: 'gap', w: 6 },
+      { type: 'candy', w: 20 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 4, col: COL.pineInk }, { type: 'gap', w: 6 },
+      { type: 'candy', w: 20 }, { type: 'gap', w: 7 },
+      { type: 'bar', w: 7, col: COL.redInk }, { type: 'gap', w: 6 },
+      { type: 'candy', w: 20 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 3, col: COL.pineInk }, { type: 'gap', w: 6 },
+      { type: 'candy', w: 20 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 6, col: COL.redInk },
+    ] : style === 'tree' ? [
+      { type: 'bar', w: 5, col: COL.pineInk }, { type: 'gap', w: 6 },
+      { type: 'tree', w: 28 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 4, col: COL.redInk }, { type: 'gap', w: 7 },
+      { type: 'tree', w: 28 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 6, col: COL.pineInk }, { type: 'bar', w: 3, col: COL.pineInk }, { type: 'gap', w: 6 },
+      { type: 'tree', w: 28 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 4, col: COL.redInk }, { type: 'gap', w: 7 },
+      { type: 'tree', w: 28 }, { type: 'gap', w: 6 },
+      { type: 'bar', w: 5, col: COL.pineInk },
+    ] : [
+      { type: 'bar', w: 6, col: COL.pineInk },
+      { type: 'bar', w: 3, col: COL.pineInk },
+      { type: 'gap', w: 7 },
+      { type: 'candy', w: 18 },
+      { type: 'gap', w: 6 },
+      { type: 'bar', w: 4, col: COL.pineInk },
+      { type: 'bar', w: 9, col: COL.pineInk },
+      { type: 'gap', w: 8 },
+      { type: 'tree', w: 28 },
+      { type: 'gap', w: 7 },
+      { type: 'bar', w: 5, col: COL.redInk },
+      { type: 'gap', w: 6 },
+      { type: 'bow', w: 26 },
+      { type: 'gap', w: 7 },
+      { type: 'bar', w: 8, col: COL.pineInk },
+      { type: 'bar', w: 3, col: COL.pineInk },
+      { type: 'gap', w: 7 },
+      { type: 'candy', w: 18 },
+      { type: 'gap', w: 8 },
+      { type: 'tree', w: 28 },
+      { type: 'gap', w: 7 },
+      { type: 'bar', w: 5, col: COL.redInk },
+      { type: 'bar', w: 3, col: COL.pineInk },
+      { type: 'gap', w: 7 },
+      { type: 'bow', w: 26 },
+      { type: 'gap', w: 7 },
+      { type: 'bar', w: 9, col: COL.pineInk },
+      { type: 'bar', w: 4, col: COL.pineInk },
+    ];
+    const totalW = pattern.reduce((a, b) => a + b.w + 3, 0);
+    const scaleX = w / totalW;
+    const clipW = w * Math.min(1, progress);
+
+    c.save();
+    c.beginPath();
+    c.rect(startX - 4, topY - 8, clipW + 8, h + 16);
+    c.clip();
+
+    let curX = startX;
+    for (const item of pattern) {
+      const iw = item.w * scaleX;
+      const midX = curX + iw / 2;
+      const isLit = scanXNorm !== null && Math.abs((midX - startX) / w - scanXNorm) < 0.08;
+      if (item.type === 'bar') {
+        c.fillStyle = isLit ? '#C83B30' : item.col;
+        c.fillRect(curX, topY + 4, iw, h - 8);
+      } else if (item.type === 'candy') {
+        // Striped vertical candy cane
+        c.save();
+        c.strokeStyle = isLit ? '#D64538' : COL.redInk;
+        c.lineWidth = 7.5;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(midX - 4, topY + h - 8);
+        c.lineTo(midX - 4, topY + 18);
+        c.arc(midX + 3.5, topY + 18, 7.5, Math.PI, 0, false);
+        c.stroke();
+        // Diagonal cream stripes inside cane
+        c.strokeStyle = COL.paper;
+        c.lineWidth = 3;
+        for (let sy = topY + 18; sy < topY + h - 8; sy += 12) {
+          c.beginPath();
+          c.moveTo(midX - 9, sy - 2);
+          c.lineTo(midX + 2, sy + 5);
+          c.stroke();
+        }
+        c.restore();
+      } else if (item.type === 'tree') {
+        // Mini vertical pine silhouette
+        c.fillStyle = isLit ? '#C83B30' : COL.pineInk;
+        c.beginPath();
+        c.moveTo(midX, topY + 8);
+        c.lineTo(midX + 12, topY + 34);
+        c.lineTo(midX + 6, topY + 34);
+        c.lineTo(midX + 14, topY + 56);
+        c.lineTo(midX - 14, topY + 56);
+        c.lineTo(midX - 6, topY + 34);
+        c.lineTo(midX - 12, topY + 34);
+        c.closePath();
+        c.fill();
+        c.fillStyle = COL.caramel;
+        c.fillRect(midX - 3, topY + 56, 6, 10);
+      } else if (item.type === 'bow') {
+        // Vertical ribbon line with red bow knot!
+        c.fillStyle = isLit ? '#D9493B' : COL.redInk;
+        c.fillRect(midX - 2.2, topY + 4, 4.4, h - 8);
+        c.beginPath();
+        c.ellipse(midX - 8, topY + h * 0.48, 8, 5, -0.3, 0, Math.PI * 2);
+        c.ellipse(midX + 8, topY + h * 0.48, 8, 5, 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#F5EFE2';
+        c.beginPath();
+        c.arc(midX, topY + h * 0.48, 2.5, 0, Math.PI * 2);
+        c.fill();
+      }
+      curX += (item.w + 3) * scaleX;
+    }
+    c.restore();
+
+    // Red scanning laser line
+    if (scanXNorm !== null && scanXNorm >= 0 && scanXNorm <= 1) {
+      const sx = startX + scanXNorm * w;
+      c.save();
+      c.strokeStyle = 'rgba(216, 62, 48, 0.9)';
+      c.lineWidth = 3;
+      c.shadowColor = 'rgba(216, 62, 48, 0.7)';
+      c.shadowBlur = 12;
+      c.beginPath();
+      c.moveTo(sx, topY - 12);
+      c.lineTo(sx, topY + h + 10);
+      c.stroke();
+      c.restore();
+    }
+
+    // FROM signature line right above the date/barcode number line
+    if (progress > 0.35) {
+      c.save();
+      c.globalAlpha = Math.min(1, (progress - 0.35) / 0.35);
+      const cleanSender = (senderText || '').trim().toUpperCase();
+      if (cleanSender) {
+        printText(c, `FROM: ${cleanSender}`, cx, topY + h + 22, COL.inkDark, 'center', 24, 'receipt', 1.6);
+      }
+      const spaced = (codeText || '2026 12 25').toUpperCase().split('').join(' ');
+      printText(c, spaced, cx, topY + h + (cleanSender ? 48 : 24), COL.inkChar, 'center', 25, 'receipt', 1.2);
+      c.restore();
+    }
+  }
+
+  // Authentic vintage circular postal cancellation stamp straddling bottom-right paper edge!
+  function drawBrokenFrameStamp(c, cx, cy, scale, alpha, paperRightEdge) {
+    if (alpha <= 0) return;
+
+    const drawPostalMark = (color) => {
+      const sr = rng(2512026);
+      c.strokeStyle = color;
+      c.fillStyle = color;
+
+      // Delicate wavy postal cancellation lines flowing off the left side
+      c.lineWidth = 1.9;
+      c.lineCap = 'round';
+      for (let k = -1; k <= 1; k++) {
+        c.beginPath();
+        const ly = k * 13;
+        c.moveTo(-132, ly);
+        c.bezierCurveTo(-116, ly - 5, -104, ly + 5, -88, ly);
+        c.stroke();
+      }
+
+      // Outer & inner fine circular rings with subtle hand-stamp distress gaps
+      c.setLineDash([18, 2.2, 34, 1.8, 22, 3]);
+      c.lineWidth = 2.6;
+      c.beginPath();
+      c.arc(0, 0, 74, 0, Math.PI * 2);
+      c.stroke();
+
+      c.setLineDash([14, 2.4, 26, 2.0]);
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.arc(0, 0, 64, 0, Math.PI * 2);
+      c.stroke();
+      c.setLineDash([]);
+
+      // Tiny horizontal date divider bars inside seal
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.moveTo(-48, -19); c.lineTo(48, -19);
+      c.moveTo(-48, 21);  c.lineTo(48, 21);
+      c.stroke();
+
+      // Delicate curved/vintage top & bottom micro postal lettering
+      c.font = '600 11.5px "Courier New", monospace';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('DEC 25 · 2026', 0, -34);
+      c.fillText('NO.1225', 0, 35);
+
+      // Center charming italic serif script
+      c.font = 'italic 700 22px Georgia, "Times New Roman", serif';
+      c.fillText('Merry', 0, -5);
+      c.fillText('Xmas', 0, 12);
+
+      // Tiny 4-point sparkle dots flanking center
+      drawMiniStar(c, -40, 2, 5.2, color);
+      drawMiniStar(c, 40, 2, 5.2, color);
+
+      // Authentic dry-stamp ink grain gaps
+      c.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < 24; i++) {
+        c.clearRect((sr() - 0.5) * 140, (sr() - 0.5) * 140, 0, 0);
+      }
+    };
+
+    // Left half inside cream paper -> brick-red distressed ink
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, paperRightEdge, H);
+    c.clip();
+    c.translate(cx, cy);
+    c.rotate(-0.18);
+    c.scale(scale, scale);
+    c.globalAlpha = alpha * 0.88;
+    drawPostalMark(COL.redInk);
+    c.restore();
+
+    // Right half hanging over dark pine-green bg -> crisp warm cream ink
+    c.save();
+    c.beginPath();
+    c.rect(paperRightEdge, 0, W - paperRightEdge, H);
+    c.clip();
+    c.translate(cx, cy);
+    c.rotate(-0.18);
+    c.scale(scale, scale);
+    c.globalAlpha = alpha * 0.90;
+    drawPostalMark(COL.paper);
+    c.restore();
+  }
+
+  // Retro brick-red typewriter chassis with cream-white autonomous keys (NO human hands!)
+  const KEY_ROWS = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M','*'],
+  ];
+
+  function drawTypewriter(c, t, activeKeyIdx, carriageShake, showPress) {
+    const bodyY = 1004;
+    const platenY = 980;
+    const cx = W * 0.5 + carriageShake;
+
+    // 1. Soft grounded contact shadow beneath typewriter
+    c.save();
+    c.fillStyle = 'rgba(10, 22, 16, 0.36)';
+    c.beginPath();
+    c.roundRect(142, 1344, 796, 48, 24);
+    c.fill();
+    c.restore();
+
+    // 2. Platen roller bar + brass side knobs (moves slightly with carriageShake)
+    c.save();
+    // Roller shaft
+    c.fillStyle = '#4B453F';
+    c.beginPath();
+    c.roundRect(cx - 344, platenY - 22, 688, 44, 18);
+    c.fill();
+    // Matte specular stripe on roller
+    c.fillStyle = 'rgba(245, 239, 226, 0.16)';
+    c.fillRect(cx - 318, platenY - 12, 636, 9);
+    // Brass knobs
+    c.fillStyle = COL.caramel;
+    c.beginPath();
+    c.roundRect(cx - 376, platenY - 28, 36, 56, 8);
+    c.roundRect(cx + 340, platenY - 28, 36, 56, 8);
+    c.fill();
+    // Paper bail metal wire & two tiny rollers
+    c.strokeStyle = '#CFC6B5';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(cx - 320, platenY - 6);
+    c.lineTo(cx + 320, platenY - 6);
+    c.stroke();
+    c.fillStyle = '#36322D';
+    c.beginPath();
+    c.arc(cx - 190, platenY - 6, 9, 0, Math.PI * 2);
+    c.arc(cx + 190, platenY - 6, 9, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    // 3. Rear upper brick-red housing (around paper slot)
+    c.save();
+    c.fillStyle = COL.redDark;
+    c.beginPath();
+    c.roundRect(184, bodyY - 8, 712, 160, 32);
+    c.fill();
+
+    c.fillStyle = COL.redBody;
+    c.beginPath();
+    c.roundRect(184, bodyY - 22, 712, 148, 30);
+    c.fill();
+
+    // Crisp recessed dark paper slot
+    c.fillStyle = '#1D1815';
+    c.beginPath();
+    c.roundRect(228, bodyY - 22, 624, 18, 8);
+    c.fill();
+
+    // Subtle vintage top bevel highlight
+    c.strokeStyle = 'rgba(245, 239, 226, 0.22)';
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(216, bodyY + 122);
+    c.lineTo(864, bodyY + 122);
+    c.stroke();
+
+    // Classic curved chrome carriage return lever on left side
+    c.save();
+    c.strokeStyle = '#CFC6B5';
+    c.lineWidth = 7;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(cx - 332, platenY - 2);
+    c.lineTo(cx - 368, platenY - 50);
+    c.lineTo(cx - 318, platenY - 76);
+    c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.45)';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(cx - 334, platenY - 5);
+    c.lineTo(cx - 369, platenY - 52);
+    c.stroke();
+    c.restore();
+
+    // Subtle chassis micro-grain & warm top-front highlight sheen
+    c.save();
+    c.strokeStyle = 'rgba(255, 240, 224, 0.22)';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(206, bodyY - 19);
+    c.lineTo(874, bodyY - 19);
+    c.stroke();
+    c.restore();
+
+    // Tiny vintage gold emblem plate on front brow of typewriter
+    c.fillStyle = COL.caramel;
+    c.beginPath();
+    c.roundRect(W / 2 - 74, bodyY + 34, 148, 32, 6);
+    c.fill();
+    c.fillStyle = '#2B1D13';
+    c.font = '700 17px "Courier Prime", "Courier", monospace';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('NO.1225', W / 2, bodyY + 51);
+    c.restore();
+
+    // 4. Sloped front brick-red keyboard tray
+    c.save();
+    // 3D base skirt
+    c.fillStyle = COL.redDark;
+    c.beginPath();
+    c.moveTo(182, bodyY + 118);
+    c.lineTo(898, bodyY + 118);
+    c.lineTo(932, 1344);
+    c.quadraticCurveTo(932, 1372, 902, 1372);
+    c.lineTo(178, 1372);
+    c.quadraticCurveTo(148, 1372, 148, 1344);
+    c.closePath();
+    c.fill();
+
+    // Main sloped front face
+    c.fillStyle = COL.redBody;
+    c.beginPath();
+    c.moveTo(184, bodyY + 106);
+    c.lineTo(896, bodyY + 106);
+    c.lineTo(926, 1318);
+    c.quadraticCurveTo(926, 1344, 898, 1344);
+    c.lineTo(182, 1344);
+    c.quadraticCurveTo(154, 1344, 154, 1318);
+    c.closePath();
+    c.fill();
+
+    // Dark recessed keyboard bed
+    c.fillStyle = '#4B1612';
+    c.beginPath();
+    c.roundRect(212, bodyY + 126, 656, 200, 18);
+    c.fill();
+
+    // Subtle paper-grain feel on typewriter chassis
+    if (paperGrainPat) {
+      c.globalAlpha = 0.25;
+      c.fillStyle = paperGrainPat;
+      c.fillRect(154, bodyY - 22, 772, 390);
+      c.globalAlpha = 1;
+    }
+    c.restore();
+
+    // 5. Autonomous Cream-White Keycaps (NO hands — keys depress automatically!)
+    let flatIdx = 0;
+    const rowY = [bodyY + 162, bodyY + 216, bodyY + 270];
+    const spacingX = 59;
+    KEY_ROWS.forEach((row, rIdx) => {
+      const startX = W / 2 - ((row.length - 1) * spacingX) / 2;
+      row.forEach((ch, cIdx) => {
+        const kx = startX + cIdx * spacingX;
+        const isPressed = showPress && (flatIdx === activeKeyIdx);
+        const drop = isPressed ? 6 : 0;
+        flatIdx++;
+
+        // Key ring shadow & rim
+        c.save();
+        c.fillStyle = isPressed ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0.32)';
+        c.beginPath();
+        c.arc(kx, rowY[rIdx] + 7, 22, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = COL.creamKeySide;
+        c.beginPath();
+        c.arc(kx, rowY[rIdx] + 4, 21.5, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = isPressed ? '#DFD4BF' : COL.creamKey;
+        c.beginPath();
+        c.arc(kx, rowY[rIdx] + drop, 20.5, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = isPressed ? '#A8322A' : '#B9AD98';
+        c.lineWidth = isPressed ? 2.5 : 1.5;
+        c.stroke();
+
+        c.fillStyle = isPressed ? COL.redInk : '#332C24';
+        c.font = '700 18px "Courier Prime", "Courier", monospace';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(ch, kx, rowY[rIdx] + 1 + drop);
+        c.restore();
+      });
+    });
+
+    // Spacebar at bottom
+    const spacePressed = showPress && (activeKeyIdx === 27);
+    const spDrop = spacePressed ? 5 : 0;
+    c.save();
+    c.fillStyle = 'rgba(0,0,0,0.35)';
+    c.beginPath();
+    c.roundRect(W / 2 - 160, bodyY + 306, 320, 26, 12);
+    c.fill();
+    c.fillStyle = COL.creamKeySide;
+    c.beginPath();
+    c.roundRect(W / 2 - 160, bodyY + 302, 320, 24, 11);
+    c.fill();
+    c.fillStyle = spacePressed ? '#DFD4BF' : COL.creamKey;
+    c.beginPath();
+    c.roundRect(W / 2 - 160, bodyY + 298 + spDrop, 320, 22, 10);
+    c.fill();
+    c.strokeStyle = spacePressed ? '#A8322A' : '#B9AD98';
+    c.lineWidth = spacePressed ? 2.5 : 1.4;
+    c.stroke();
+    c.restore();
+  }
+
+  // Ambient calm falling snow flecks
+  const snow = [];
+  (function initSnow() {
+    const r = rng(7741);
+    for (let i = 0; i < 28; i++) {
+      snow.push({
+        x: r() * W,
+        y: r() * H,
+        r: 1.8 + r() * 3.2,
+        speed: 22 + r() * 30,
+        drift: (r() - 0.5) * 16,
+        alpha: 0.25 + r() * 0.45,
+      });
+    }
+  })();
+
+  // Audio (muted by default)
+  let soundOn = false;
+  let audioCtx = null;
+  let lastTickStep = -1;
+  let stampedSoundDone = false;
+  let scanSoundDone = false;
+
+  function beep(freq, dur, type = 'triangle', vol = 0.05) {
+    if (!soundOn) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(now);
+    o.stop(now + dur + 0.02);
+  }
+
+  // Editable state
+  const uiTitle = document.getElementById('inpTitle');
+  const uiTo = document.getElementById('inpTo');
+  const uiSender = document.getElementById('inpSender');
+  const uiFrom = document.getElementById('inpFrom');
+  const uiMsg = document.getElementById('inpMsg');
+  const scrubber = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('timeReadout');
+  const btnPlayPause = document.getElementById('btnPlayPause');
+
+  const PAPERS = {
+    cream: { fill: '#F5EFE2', edge: '#E5DCC9', type: 'cream' },
+    lined: { fill: '#F7F3E8', edge: '#DFD6C2', type: 'lined' },
+    kraft: { fill: '#DFCAA8', edge: '#C7AD84', type: 'kraft' },
+  };
+  let paperStock = 'cream';
+  let selectedChars = ['snowman', 'ginger', 'reindeer'];
+  let barcodeStyle = 'mix';
+  const uiCode = document.getElementById('inpCode');
+
+  let playing = true;
+  let timeline = 17.8; // Start on the gorgeous settled cover frame so first view pops!
+  let manualScanX = null;
+
+  function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+
+  const MAX_VIS_WEIGHT = 140; // ~140 English chars or ~70 Chinese chars
+  const CJK_TRAIL_PUNCT = /^[，。！？、；：）》」』】…—~.,!?;:]+$/;
+
+  function charVisWeight(ch) {
+    return CJK_RE.test(ch) ? 2 : 1;
+  }
+  function strVisWeight(s) {
+    let w = 0;
+    for (const ch of Array.from(s || '')) w += charVisWeight(ch);
+    return w;
+  }
+
+  // Tokenize CJK char-by-char (attaching trailing punctuation) while keeping Latin words intact
+  function tokenizeForTree(clean) {
+    const tokens = [];
+    const chars = Array.from(clean);
+    let i = 0;
+    while (i < chars.length) {
+      const ch = chars[i];
+      if (/\s/.test(ch)) {
+        i++;
+        continue;
+      }
+      if (CJK_RE.test(ch)) {
+        let tok = ch;
+        while (i + 1 < chars.length && CJK_TRAIL_PUNCT.test(chars[i + 1])) {
+          i++;
+          tok += chars[i];
+        }
+        tokens.push({ text: tok, isCJK: true, w: strVisWeight(tok) });
+        i++;
+      } else {
+        let tok = '';
+        while (i < chars.length && !/\s/.test(chars[i]) && !CJK_RE.test(chars[i])) {
+          tok += chars[i];
+          i++;
+        }
+        tokens.push({ text: tok, isCJK: false, w: strVisWeight(tok) });
+      }
+    }
+    return tokens;
+  }
+
+  // Pack Chinese, English, or Mixed text into an unmistakable tapered Christmas-tree silhouette!
+  function buildCalligramTreeLines(rawText) {
+    const clean = (rawText || '').replace(/\s+/g, ' ').trim() || 'Last Christmas the warm light stayed on for you';
+    const hasCJK = CJK_RE.test(clean);
+    const totalW = strVisWeight(clean);
+    const tokens = tokenizeForTree(clean);
+
+    // Choose adaptive widening widths: full 9 rows for rich copy, or scaled pyramid for short copy
+    let widths;
+    if (totalW >= 96) {
+      widths = [4, 8, 12, 16, 20, 24, 28, 32, 34];
+    } else if (totalW >= 54) {
+      widths = [4, 6, 10, 12, 16, 18, 22];
+    } else if (totalW >= 26) {
+      widths = [2, 4, 8, 10, 14];
+    } else {
+      widths = [2, 4, 6, 8];
+    }
+
+    const lines = [];
+    let ti = 0;
+    for (let r = 0; r < widths.length; r++) {
+      const target = widths[r];
+      let line = '';
+      let curW = 0;
+      let prevWasCJK = false;
+
+      while (ti < tokens.length) {
+        const tok = tokens[ti];
+        const needSpace = line.length > 0 && (!prevWasCJK || !tok.isCJK);
+        const addW = tok.w + (needSpace ? 1 : 0);
+        // Allow slight overhang (+2 for English words, +1 for CJK) or force at least 1 token on empty line
+        const slack = tok.isCJK ? 1 : 2;
+        if (curW === 0 || curW + addW <= target + slack) {
+          line += (needSpace ? ' ' : '') + tok.text;
+          curW += addW;
+          prevWasCJK = tok.isCJK;
+          ti++;
+          if (curW >= target) break;
+        } else {
+          break;
+        }
+      }
+
+      if (line) {
+        lines.push({ text: line, isOrnRow: false, tier: r });
+      } else if (widths.length >= 9) {
+        // Only add subtle pine-star base row on full 9-row trees if final row is empty
+        const starCount = Math.max(3, Math.floor(target / 2));
+        lines.push({ text: '* '.repeat(starCount).trim(), isOrnRow: false, tier: r });
+      }
+    }
+
+    // If any trailing tokens remain (e.g. very dense text), append gracefully to last row
+    if (ti < tokens.length && lines.length > 0) {
+      let extra = '';
+      let prevCJK = hasCJK;
+      while (ti < tokens.length) {
+        const tok = tokens[ti++];
+        extra += ((!prevCJK || !tok.isCJK) ? ' ' : '') + tok.text;
+        prevCJK = tok.isCJK;
+      }
+      lines[lines.length - 1].text = (lines[lines.length - 1].text + extra).trim();
+    }
+
+    // Mark ornament rows symmetrically based on actual rendered tree height
+    const n = lines.length;
+    lines.forEach((item, idx) => {
+      item.isOrnRow = (n >= 7 && (idx === 2 || idx === 5 || idx === n - 2))
+                   || (n >= 4 && n < 7 && (idx === 1 || idx === n - 1));
+    });
+    return lines;
+  }
+
+  function renderFrame(t) {
+    // 8–10fps Posterize-Time handmade stop-motion seed (off-key craft!)
+    const stopIdx = Math.floor(t * 8.5);
+    const stopR = rng(stopIdx * 97 + 13);
+    const wobbleX = (stopR() - 0.5) * 1.8;
+    const wobbleY = (stopR() - 0.5) * 1.4;
+
+    // 1. Background
+    ctx.drawImage(bgCanvas, 0, 0);
+
+    // Compute progress across 4 relaxed, readable acts (20.0s total!)
+    const feedProg = easeOutCubic(Math.min(1, t / 13.0));
+    const drawProg = Math.max(0, Math.min(1, (t - 2.0) / 8.8));
+    const barcodeProg = Math.max(0, Math.min(1, (t - 12.6) / 2.2));
+    const scanPhase = t >= 14.7 && t <= 16.4 ? (t - 14.7) / 1.7 : null;
+    const scanNorm = manualScanX !== null ? manualScanX : scanPhase;
+    const stampProg = Math.max(0, Math.min(1, (t - 16.35) / 0.42));
+    const stampShake = (t >= 16.35 && t <= 16.82) ? Math.sin((t - 16.35) * 38) * 6 * (1 - (t - 16.35) / 0.47) : 0;
+
+    // Map real QWERTY keycaps (0..26) + Spacebar (27) to the EXACT character being typed!
+    const CHAR_TO_KEY = {};
+    let _ki = 0;
+    KEY_ROWS.forEach(row => row.forEach(ch => { CHAR_TO_KEY[ch] = _ki++; }));
+    function charToKeyIdx(ch, fallbackStep) {
+      if (!ch) return -1;
+      if (ch === ' ') return 27;
+      const up = ch.toUpperCase();
+      if (Object.prototype.hasOwnProperty.call(CHAR_TO_KEY, up)) return CHAR_TO_KEY[up];
+      if (/[0-9]/.test(up)) return (up.charCodeAt(0) - 48) % 10; // top row for digits
+      if (/[.,'"!?:;\-\*]/.test(up)) return 26; // '*' symbol key
+      return (fallbackStep * 11 + 5) % 27;
+    }
+
+    const toText = (uiTo.value || 'ARDEN').toUpperCase();
+    const fromText = (uiFrom.value || 'DEC 2026').toUpperCase();
+    const headerTitle = ((uiTitle && uiTitle.value) || 'LAST CHRISTMAS').trim().toUpperCase() || 'LAST CHRISTMAS';
+    const treeLines = buildCalligramTreeLines(uiMsg.value);
+    const fullTreeText = treeLines.map(item => item.text).join(' ');
+    const totalTreeChars = treeLines.reduce((acc, item) => acc + item.text.length, 0);
+
+    // Deliberate, unhurried mechanical typing cadence during Acts 1–2
+    const isTyping = t < 12.8;
+    const tickStep = Math.floor(t * 4.4);
+    let currentTypedChar = '';
+    if (t < 0.6) {
+      const metaStr = `NO.1225 ${fromText}`;
+      currentTypedChar = metaStr[Math.min(metaStr.length - 1, Math.floor((t / 0.6) * metaStr.length))];
+    } else if (t < 1.8) {
+      const headStr = `${headerTitle} TO ${toText}`;
+      currentTypedChar = headStr[Math.min(headStr.length - 1, Math.floor(((t - 0.6) / 1.2) * headStr.length))];
+    } else if (t < 12.4) {
+      const idx = Math.floor(((t - 1.8) / 10.6) * fullTreeText.length);
+      currentTypedChar = fullTreeText[Math.min(fullTreeText.length - 1, Math.max(0, idx))];
+    } else if (t < 12.8) {
+      currentTypedChar = '*';
+    }
+    // Brief release gap (~22%) between keystrokes so consecutive same letters visibly bounce
+    const subPhase = (t * 8.5) % 1;
+    const activeKeyIdx = (isTyping && subPhase < 0.82) ? charToKeyIdx(currentTypedChar, tickStep) : -1;
+    const carriageShake = isTyping ? Math.sin(t * 24) * 1.8 : 0;
+
+    if (playing && isTyping && tickStep !== lastTickStep) {
+      lastTickStep = tickStep;
+      beep(240 + (tickStep % 5) * 35, 0.032, 'square', 0.022);
+    }
+    if (playing && scanPhase !== null && !scanSoundDone) {
+      scanSoundDone = true;
+      beep(980, 0.09, 'sine', 0.045);
+    }
+    if (playing && stampProg > 0.3 && !stampedSoundDone) {
+      stampedSoundDone = true;
+      beep(115, 0.14, 'triangle', 0.08);
+    }
+
+    // Gentle snow in background
+    for (const s of snow) {
+      const sy = (s.y + t * s.speed) % (H + 20) - 10;
+      const sx = (s.x + Math.sin(t * 0.6 + s.y * 0.01) * 18 + s.drift * t) % W;
+      ctx.fillStyle = `rgba(245, 239, 226, ${s.alpha})`;
+      ctx.beginPath();
+      ctx.arc(sx < 0 ? sx + W : sx, sy, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Serrated warm cream paper roll emerging from typewriter platen
+    const paperW = 584;
+    const paperX = (W - paperW) / 2 + wobbleX * 0.6;
+    const paperBottom = 994;
+    const fullPaperH = 856;
+    const curPaperH = 140 + (fullPaperH - 140) * feedProg;
+    const paperTop = paperBottom - curPaperH + stampShake;
+
+    ctx.save();
+    // Soft grounded shadow behind paper roll
+    ctx.fillStyle = 'rgba(10, 22, 16, 0.34)';
+    traceSerratedPaper(ctx, paperX + 9, paperTop + 11, paperW, curPaperH + 10, 505);
+    ctx.fill();
+
+    // Selected cotton paper sheet
+    const curPaper = PAPERS[paperStock] || PAPERS.cream;
+    traceSerratedPaper(ctx, paperX, paperTop, paperW, curPaperH + 10, 505);
+    ctx.fillStyle = curPaper.fill;
+    ctx.fill();
+    ctx.clip();
+
+    // Distinct tactile texture per paper stock!
+    if (curPaper.type === 'lined') {
+      // Crisp horizontal ruled letter lines + faint vintage brick-red left margin line
+      ctx.save();
+      ctx.strokeStyle = 'rgba(72, 102, 92, 0.22)';
+      ctx.lineWidth = 1.4;
+      for (let ly = paperTop + 104; ly < paperTop + curPaperH; ly += 33) {
+        ctx.beginPath();
+        ctx.moveTo(paperX + 26, ly);
+        ctx.lineTo(paperX + paperW - 26, ly);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(168, 50, 42, 0.26)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(paperX + 44, paperTop);
+      ctx.lineTo(paperX + 44, paperTop + curPaperH + 10);
+      ctx.stroke();
+      ctx.restore();
+    } else if (curPaper.type === 'kraft') {
+      // Rich toasted laid kraft paper horizontal grooves + organic straw flecks
+      ctx.save();
+      ctx.strokeStyle = 'rgba(98, 68, 38, 0.14)';
+      ctx.lineWidth = 1.2;
+      for (let ly = paperTop + 14; ly < paperTop + curPaperH; ly += 16) {
+        ctx.beginPath();
+        ctx.moveTo(paperX, ly);
+        ctx.lineTo(paperX + paperW, ly);
+        ctx.stroke();
+      }
+      const kr = rng(3301);
+      for (let k = 0; k < 180; k++) {
+        ctx.fillStyle = kr() > 0.4 ? 'rgba(92, 60, 32, 0.22)' : 'rgba(255, 244, 224, 0.26)';
+        ctx.fillRect(paperX + kr() * paperW, paperTop + kr() * (curPaperH + 10), 2 + kr() * 5, 1.5);
+      }
+      ctx.restore();
+    }
+
+    // Cotton paper fiber texture overlay
+    if (paperGrainPat) {
+      ctx.fillStyle = paperGrainPat;
+      ctx.fillRect(paperX, paperTop, paperW, curPaperH + 10);
+    }
+
+    // Vertical subtle center crease sheen
+    const sheen = ctx.createLinearGradient(paperX, 0, paperX + paperW, 0);
+    sheen.addColorStop(0, 'rgba(148, 122, 86, 0.06)');
+    sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
+    sheen.addColorStop(1, 'rgba(148, 122, 86, 0.08)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(paperX, paperTop, paperW, curPaperH + 10);
+
+    // Content anchored relative to TOP of paper so it realistically rolls UP out of typewriter!
+    const px = paperX + wobbleX * 0.4;
+    const py = paperTop + wobbleY * 0.4;
+
+    // Clear offscreen thermal-ink text buffer for this frame
+    tlCtx.clearRect(0, 0, W, H);
+
+    // Header row (authentic thermal receipt dot-matrix VT323 metadata)
+    printText(tlCtx, `NO.1225`, px + 44, py + 62, COL.inkDark, 'left', 28, 'receipt', 1.2);
+    printText(tlCtx, fromText, px + paperW - 44, py + 62, COL.inkDark, 'right', 28, 'receipt', 1.2);
+    crayonLine(ctx, px + 42, py + 86, px + paperW - 42, py + 86, COL.pineInk, 2.2, stopIdx + 11, Math.min(1, t / 1.4));
+
+    // Title line: vintage letterpress serif 'LAST CHRISTMAS' + thermal receipt 'TO: ARDEN'
+    const showHeaderChars = Math.floor(Math.max(0, Math.min(1, (t - 0.6) / 1.2)) * headerTitle.length);
+    printText(tlCtx, headerTitle.slice(0, showHeaderChars), px + paperW / 2, py + 124, COL.redInk, 'center', 34, 'display', 3.4);
+    const toReveal = t > 1.2 ? `TO: ${toText}` : '';
+    if (toReveal) {
+      printText(tlCtx, toReveal, px + paperW / 2, py + 162, COL.inkChar, 'center', 27, 'receipt', 2.4);
+    }
+
+    // Centerpiece: User's message LITERALLY shaped into a widening calligram Christmas Tree!
+    const charBudget = Math.floor(Math.max(0, Math.min(1, (t - 1.8) / 10.6)) * totalTreeChars);
+
+    // Vertically balance the calligram tree whether it has 4 rows (short Chinese) or 9 rows (full lyric)!
+    const rowCount = Math.max(1, treeLines.length);
+    const rowStep = rowCount <= 5 ? 42 : (rowCount <= 7 ? 35 : 30);
+    const treeSpanH = (rowCount - 1) * rowStep;
+    const treeCenterY = py + 356;
+    const firstRowY = Math.max(py + 236, Math.round(treeCenterY - treeSpanH / 2));
+    const starY = firstRowY - 30;
+    const trunkY = Math.min(py + 520, firstRowY + treeSpanH + 34);
+    const treeFontSize = rowCount <= 5 ? 22 : 20;
+
+    // Warm caramel star perched atop the typed word-tree!
+    if (t > 1.5) {
+      drawMiniStar(ctx, px + paperW / 2, starY, 14, COL.caramel);
+    }
+
+    let used = 0;
+    treeLines.forEach((item, i) => {
+      const ly = firstRowY + i * rowStep;
+      const avail = Math.max(0, charBudget - used);
+      used += item.text.length;
+      if (avail > 0) {
+        const sub = item.text.slice(0, avail);
+        const lineColor = item.tier % 2 === 0 ? COL.pineInk : COL.inkChar;
+        printText(tlCtx, sub, px + paperW / 2, ly, lineColor, 'center', treeFontSize, 'mono', 0.6);
+        // Tiny red crayon ornament dots hugging actual measured width of both CJK & English lines
+        if (item.isOrnRow && avail >= item.text.length) {
+          const measuredHalf = measureStyledText(tlCtx, sub, treeFontSize, 'mono', 0.6) / 2;
+          const halfW = Math.min(232, measuredHalf + 18);
+          crayonCircle(ctx, px + paperW / 2 - halfW, ly, 4.2, COL.redInk, 2.8, stopIdx * 7 + i * 19, true, 1);
+          crayonCircle(ctx, px + paperW / 2 + halfW, ly, 4.2, COL.redInk, 2.8, stopIdx * 7 + i * 23, true, 1);
+        }
+      }
+    });
+
+    // Cute tiny caramel tree trunk symbols anchored right beneath the base of the text tree
+    if (t > 10.8) {
+      printText(tlCtx, '[ | | ]', px + paperW / 2, trunkY, COL.caramel, 'center', 20, 'mono', 0.5);
+    }
+
+    // Apply thermal-receipt mottled ink-dropout mask (paper fibers & thermal scanlines breaking through ink!)
+    tlCtx.save();
+    tlCtx.globalCompositeOperation = 'destination-out';
+    tlCtx.translate(px, py);
+    tlCtx.fillStyle = thermalMaskPat;
+    tlCtx.fillRect(-px, -py, W + 256, H + 256);
+    tlCtx.restore();
+
+    // Composite mottled ink onto paper with multiply so cotton fibers show naturally through ink
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(textLayerCanvas, 0, 0);
+    ctx.restore();
+
+    // Customizable dry-crayon companions auto-centered cleanly below the word-tree!
+    const drawMap = {
+      snowman:  (x, y, pr, sd) => drawCrayonSnowman(ctx, x, y, 0.90, sd, pr),
+      ginger:   (x, y, pr, sd) => drawCrayonGingerbread(ctx, x, y, 0.88, sd, pr),
+      reindeer: (x, y, pr, sd) => drawCrayonReindeer(ctx, x, y, 0.88, sd, pr),
+      tree:     (x, y, pr, sd) => drawCrayonTree(ctx, x, y - 4, 0.78, sd, pr),
+      santa:    (x, y, pr, sd) => drawCrayonSanta(ctx, x, y, 0.90, sd, pr),
+      wine:     (x, y, pr, sd) => drawCrayonMulledWine(ctx, x, y + 2, 0.92, sd, pr),
+    };
+    const countC = selectedChars.length;
+    if (countC > 0) {
+      const span = countC === 1 ? 0 : (countC === 2 ? 220 : (countC === 3 ? 356 : 420));
+      selectedChars.forEach((ck, idx) => {
+        const cx = countC === 1 ? px + paperW / 2 : px + paperW / 2 - span / 2 + (span * idx) / (countC - 1);
+        const progC = Math.min(1, Math.max(0, (drawProg - idx * 0.14) * 2.0));
+        if (drawMap[ck]) drawMap[ck](cx, py + 584, progC, stopIdx * 11 + 202 + idx * 97);
+      });
+    }
+
+    // Brick-red dashed tear divider above barcode
+    if (barcodeProg > 0) {
+      ctx.save();
+      ctx.strokeStyle = COL.redInk;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([12, 10]);
+      ctx.beginPath();
+      ctx.moveTo(px + 42, py + 654);
+      ctx.lineTo(px + 42 + (paperW - 84) * Math.min(1, barcodeProg * 1.4), py + 654);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Customizable Christmas-element Barcode + FROM signature + Date at bottom of paper roll
+    const senderVal = uiSender ? uiSender.value : 'SANTA';
+    drawChristmasBarcode(ctx, px + paperW / 2, py + 716, 430, 68, barcodeProg, scanNorm, barcodeStyle, uiCode.value, senderVal);
+
+    ctx.restore(); // end paper clip
+
+    // 3. Autonomous Brick-Red Typewriter Chassis (overlays bottom of paper roll!)
+    drawTypewriter(ctx, t, activeKeyIdx, carriageShake, isTyping);
+
+    // Stamp intentionally removed per user request for a cleaner receipt finish.
+  }
+
+  // Main animation loop
+  let lastNow = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+    if (playing) {
+      timeline += dt;
+      if (timeline >= DURATION && animRecording) {
+        timeline = DURATION;
+        playing = false;
+        btnPlayPause.textContent = '▶ 播放';
+        btnPlayPause.classList.remove('active');
+        if (btnExportAnim) btnExportAnim.textContent = '● 录制收尾中…';
+        animStopTimer = setTimeout(stopAnimRecording, 150);
+      } else if (timeline > DURATION) {
+        timeline = 0;
+        lastTickStep = -1;
+        stampedSoundDone = false;
+        scanSoundDone = false;
+      }
+      scrubber.value = timeline.toFixed(2);
+      timeReadout.textContent = `${timeline.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      if (animRecording && btnExportAnim) {
+        btnExportAnim.textContent = `● 录制中 ${Math.min(timeline, DURATION).toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+      }
+    }
+    renderFrame(timeline);
+    window.__setFrame = (t) => {
+    playing = false;
+    timeline = Math.max(0, Math.min(DURATION, t));
+    manualScanX = null;
+    renderFrame(timeline);
+  };
+  requestAnimationFrame(loop);
+  }
+
+  // UI wiring
+  btnPlayPause.onclick = () => {
+    playing = !playing;
+    btnPlayPause.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+    btnPlayPause.classList.toggle('active', playing);
+  };
+  document.getElementById('btnReplay').onclick = () => {
+    timeline = 0;
+    lastTickStep = -1;
+    stampedSoundDone = false;
+    scanSoundDone = false;
+    playing = true;
+    btnPlayPause.textContent = '⏸ 暂停';
+    btnPlayPause.classList.add('active');
+  };
+  document.getElementById('btnRetype').onclick = () => document.getElementById('btnReplay').click();
+
+  scrubber.oninput = (e) => {
+    playing = false;
+    timeline = parseFloat(e.target.value);
+    btnPlayPause.textContent = '▶ 播放';
+    btnPlayPause.classList.remove('active');
+    timeReadout.textContent = `${timeline.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+  };
+
+
+
+  document.getElementById('btnSound').onclick = (e) => {
+    soundOn = !soundOn;
+    e.target.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) beep(523.25, 0.08, 'sine', 0.05);
+  };
+
+  // Paper stock selector
+  document.querySelectorAll('#paperChips .chip-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#paperChips .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      paperStock = btn.dataset.paper;
+    };
+  });
+
+  // Character toggles STRICTLY capped at 3 max!
+  const charCapLabel = document.getElementById('charCapLabel');
+  const charCounterSync = () => {
+    charCapLabel.textContent = `${selectedChars.length} / 3`;
+  };
+  document.querySelectorAll('#charChips .chip-btn').forEach(btn => {
+    btn.onclick = () => {
+      const ck = btn.dataset.char;
+      if (selectedChars.includes(ck)) {
+        selectedChars = selectedChars.filter(c => c !== ck);
+        btn.classList.remove('active');
+      } else {
+        if (selectedChars.length >= 3) {
+          // Strict cap: gently refuse 4th & highlight counter + friendly tip
+          charCapLabel.style.color = '#F08B7E';
+          const tip = document.getElementById('limitTip');
+          if (tip) {
+            tip.textContent = '已选满 3 个啦，先点一下取消一个就能换新的';
+            tip.classList.add('warn');
+            setTimeout(() => {
+              tip.textContent = '点选可自由替换，保持 3 个排版最平衡';
+              tip.classList.remove('warn');
+            }, 1800);
+          }
+          setTimeout(() => { charCapLabel.style.color = ''; }, 450);
+          return;
+        }
+        selectedChars.push(ck);
+        btn.classList.add('active');
+      }
+      charCounterSync();
+    };
+  });
+
+  // Live bilingual visual-weight counter (enforces ~65 Chinese chars or 140 English chars)
+  const charCounter = document.getElementById('charCounter');
+  const syncMsgCount = () => {
+    let val = uiMsg.value || '';
+    let w = strVisWeight(val);
+    if (w > MAX_VIS_WEIGHT) {
+      let trimmed = '';
+      let acc = 0;
+      for (const ch of Array.from(val)) {
+        const cw = charVisWeight(ch);
+        if (acc + cw > MAX_VIS_WEIGHT) break;
+        trimmed += ch;
+        acc += cw;
+      }
+      uiMsg.value = trimmed;
+      val = trimmed;
+      w = acc;
+    }
+    const isCJKMode = CJK_RE.test(val);
+    if (isCJKMode) {
+      const zhEquiv = Math.ceil(w / 2);
+      charCounter.textContent = `约 ${zhEquiv} / 70 字`;
+    } else {
+      charCounter.textContent = `${w} / ${MAX_VIS_WEIGHT} 字符`;
+    }
+    charCounter.style.color = w >= MAX_VIS_WEIGHT - 6 ? '#F08B7E' : '';
+    // Proactively trigger webfont slice load for newly typed Chinese glyphs
+    if (isCJKMode && document.fonts && document.fonts.load) {
+      document.fonts.load('400 22px "KingHwa_OldSong"', val).then(() => renderFrame(timeline)).catch(() => {});
+    }
+  };
+  uiMsg.addEventListener('input', syncMsgCount);
+  syncMsgCount();
+
+  // Barcode style selector
+  document.querySelectorAll('#bcChips .chip-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#bcChips .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      barcodeStyle = btn.dataset.bc;
+    };
+  });
+
+  // Quick copy presets for friends trying the Xiaohongshu mini-tool
+  document.querySelectorAll('#presetRow .preset-pill').forEach(btn => {
+    btn.onclick = () => {
+      if (uiTitle && btn.dataset.title) uiTitle.value = btn.dataset.title;
+      if (btn.dataset.msg) uiMsg.value = btn.dataset.msg;
+      syncMsgCount();
+      renderFrame(timeline);
+    };
+  });
+
+  // Save Preview Modal (supports both desktop download & mobile/Xiaohongshu long-press save!)
+  const saveModal = document.getElementById('saveModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTitle = document.getElementById('modalTitle');
+  let lastExportUrl = '';
+  let lastExportName = 'christmas-receipt.png';
+
+  function openSaveModal(dataUrl, filename, heading) {
+    lastExportUrl = dataUrl;
+    lastExportName = filename;
+    // Reset modal to image mode (in case a video was previewed before)
+    const prevVid = document.getElementById('modalVideo');
+    if (prevVid) { try { prevVid.pause(); } catch (_) {} prevVid.removeAttribute('src'); prevVid.style.display = 'none'; }
+    modalImg.style.display = '';
+    modalImg.src = dataUrl;
+    modalTitle.textContent = heading;
+    const tipEl = document.querySelector('.modal-tip');
+    if (tipEl) tipEl.textContent = '📱 手机 / 小红书端请长按下方图片保存到相册';
+    const dlBtn = document.getElementById('btnModalDownload');
+    if (dlBtn) dlBtn.textContent = '下载原图 PNG';
+    saveModal.classList.add('open');
+    // Also attempt direct download for desktop browsers
+    try {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = dataUrl;
+      link.click();
+    } catch (_) {}
+  }
+
+  // XHS_ANIM_BEGIN
+  // ---- Export animation as WebM (canvas.captureStream + MediaRecorder) ----
+  const btnExportAnim = document.getElementById('btnExportAnim');
+  let animRecording = false;
+  let animRecorder = null;
+  let animChunks = [];
+  let animStopTimer = null;
+
+  function pickAnimMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const cands = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    for (const m of cands) {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return '';
+  }
+
+  function stopAnimRecording() {
+    if (!animRecording) return;
+    animRecording = false;
+    clearTimeout(animStopTimer);
+    try { if (animRecorder && animRecorder.state !== 'inactive') animRecorder.stop(); } catch (_) {}
+  }
+
+  function openVideoModal(blobUrl, filename, heading) {
+    lastExportUrl = blobUrl;
+    lastExportName = filename;
+    modalImg.style.display = 'none';
+    let vid = document.getElementById('modalVideo');
+    if (!vid) {
+      vid = document.createElement('video');
+      vid.id = 'modalVideo';
+      vid.className = 'modal-img';
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.muted = true;
+      vid.loop = true;
+      modalImg.parentNode.insertBefore(vid, modalImg);
+    }
+    vid.style.display = '';
+    vid.src = blobUrl;
+    modalTitle.textContent = heading;
+    const tipEl = document.querySelector('.modal-tip');
+    if (tipEl) tipEl.textContent = '🎬 动画已录制完成，点下方按钮保存 WebM 视频';
+    const dlBtn = document.getElementById('btnModalDownload');
+    if (dlBtn) dlBtn.textContent = '下载动画 WebM';
+    saveModal.classList.add('open');
+    try { vid.play().catch(() => {}); } catch (_) {}
+  }
+
+  if (btnExportAnim) btnExportAnim.onclick = () => {
+    if (animRecording) { stopAnimRecording(); return; }
+    const mime = pickAnimMime();
+    if (!mime || !canvas.captureStream) {
+      alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
+    playing = false;
+    timeline = 0;
+    lastTickStep = -1;
+    stampedSoundDone = false;
+    scanSoundDone = false;
+    renderFrame(0);
+
+    let stream;
+    try { stream = canvas.captureStream(30); } catch (_) {
+      alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
+      return;
+    }
+    animChunks = [];
+    let rec;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    } catch (_) {
+      try { rec = new MediaRecorder(stream); } catch (e2) {
+        alert('当前浏览器不支持导出动画，请直接用手机/电脑录屏保存。');
+        return;
+      }
+    }
+    animRecorder = rec;
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) animChunks.push(e.data); };
+    rec.onstop = () => {
+      animRecording = false;
+      if (btnExportAnim) { btnExportAnim.disabled = false; btnExportAnim.textContent = '🎬 导出动画视频（WebM）'; }
+      stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      playing = false;
+      btnPlayPause.textContent = '▶ 播放';
+      btnPlayPause.classList.remove('active');
+      const blob = new Blob(animChunks, { type: mime.split(';')[0] });
+      if (!blob.size) { alert('录制失败，请重试或改用系统录屏。'); return; }
+      const url = URL.createObjectURL(blob);
+      const ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      const fname = `christmas-typewriter-${(uiTo.value || 'card').toLowerCase()}.${ext}`;
+      openVideoModal(url, fname, '你的圣诞打字机动画');
+    };
+
+    animRecording = true;
+    btnExportAnim.disabled = true;
+    btnExportAnim.textContent = `● 录制中 0.0s / ${DURATION.toFixed(1)}s`;
+    playing = true;
+    btnPlayPause.textContent = '⏸ 暂停';
+    btnPlayPause.classList.add('active');
+    rec.start();
+  };
+  // XHS_ANIM_END
+
+  document.getElementById('btnModalDownload').onclick = () => {
+    if (!lastExportUrl) return;
+    const link = document.createElement('a');
+    link.download = lastExportName;
+    link.href = lastExportUrl;
+    link.click();
+  };
+  document.getElementById('btnModalClose').onclick = () => saveModal.classList.remove('open');
+  saveModal.addEventListener('click', (e) => {
+    if (e.target === saveModal) saveModal.classList.remove('open');
+  });
+
+  // Standalone double-serrated tear-off receipt PNG export (both top & bottom serrated!)
+  document.getElementById('btnExportReceipt').onclick = () => {
+    const prevPlay = playing;
+    const prevT = timeline;
+    playing = false;
+    timeline = 17.8;
+    renderFrame(timeline);
+
+    const paperW = 584;
+    const paperX = (W - paperW) / 2; // 248
+    const paperTop = 994 - 856;      // 138
+    const safeSrcH = 816;            // ends cleanly at y=954 (below FROM + date at y=936, above platen y=958)
+    const extraTail = 52;            // clean blank paper cushion before bottom serrated teeth!
+    const receiptH = safeSrcH + extraTail;
+    const padX = 52;
+    const padY = 56;
+
+    const out = document.createElement('canvas');
+    out.width = paperW + padX * 2;
+    out.height = receiptH + padY * 2;
+    const octx = out.getContext('2d');
+
+    // 1. Rich distressed pine-green backdrop matching the studio theme
+    octx.drawImage(bgCanvas, 180, 40, out.width, out.height, 0, 0, out.width, out.height);
+
+    // 2. Soft grounded drop shadow following BOTH top & bottom serrated teeth
+    octx.save();
+    octx.fillStyle = 'rgba(8, 20, 15, 0.42)';
+    traceDoubleSerratedPaper(octx, padX + 10, padY + 13, paperW, receiptH, 505);
+    octx.fill();
+    octx.restore();
+
+    // 3. Clip to double-serrated tear-off receipt silhouette & paint pure matching paper + printed interior
+    octx.save();
+    traceDoubleSerratedPaper(octx, padX, padY, paperW, receiptH, 505);
+    const curPaper = PAPERS[paperStock] || PAPERS.cream;
+    octx.fillStyle = curPaper.fill;
+    octx.fill();
+    octx.clip();
+
+    // Pure blank paper texture across the entire receipt (so bottom extraTail matches seamlessly with zero repeated text!)
+    if (curPaper.type === 'lined') {
+      octx.save();
+      octx.strokeStyle = 'rgba(72, 102, 92, 0.22)';
+      octx.lineWidth = 1.4;
+      for (let ly = padY + 104; ly < padY + receiptH; ly += 32) {
+        octx.beginPath();
+        octx.moveTo(padX + 26, ly);
+        octx.lineTo(padX + paperW - 26, ly);
+        octx.stroke();
+      }
+      octx.strokeStyle = 'rgba(168, 50, 42, 0.26)';
+      octx.lineWidth = 1.6;
+      octx.beginPath();
+      octx.moveTo(padX + 40, padY);
+      octx.lineTo(padX + 40, padY + receiptH);
+      octx.stroke();
+      octx.restore();
+    }
+    if (paperGrainPat) {
+      octx.save();
+      octx.globalAlpha = curPaper.grainAlpha || 0.45;
+      octx.fillStyle = paperGrainPat;
+      octx.fillRect(padX, padY, paperW, receiptH);
+      octx.restore();
+    }
+    const sheen = octx.createLinearGradient(padX, 0, padX + paperW, 0);
+    sheen.addColorStop(0, 'rgba(148, 122, 86, 0.06)');
+    sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
+    sheen.addColorStop(1, 'rgba(148, 122, 86, 0.08)');
+    octx.fillStyle = sheen;
+    octx.fillRect(padX, padY, paperW, receiptH);
+
+    // Blit crisp printed paper interior on top (leaves extraTail below completely clean blank paper!)
+    octx.drawImage(canvas, paperX, paperTop, paperW, safeSrcH, padX, padY, paperW, safeSrcH);
+    octx.restore();
+
+    const url = out.toDataURL('image/png');
+    const fname = `christmas-receipt-${(uiTo.value || 'friend').toLowerCase()}.png`;
+    openSaveModal(url, fname, '你的专属圣诞小票长图');
+    timeline = prevT;
+    playing = prevPlay;
+  };
+
+  document.getElementById('btnExport').onclick = () => {
+    const prevPlay = playing;
+    const prevT = timeline;
+    playing = false;
+    timeline = 17.8;
+    renderFrame(timeline);
+    const url = canvas.toDataURL('image/png');
+    const fname = `christmas-typewriter-${(uiTo.value || 'card').toLowerCase()}.png`;
+    openSaveModal(url, fname, '你的 3:4 圣诞打字机海报');
+    timeline = prevT;
+    playing = prevPlay;
+  };
+
+  // Ensure Canvas refreshes crisply once Google Fonts finish loading on mobile/Xiaohongshu
+  [uiTitle, uiTo, uiSender, uiFrom].forEach(el => {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (CJK_RE.test(el.value) && document.fonts && document.fonts.load) {
+        document.fonts.load('400 32px "KingHwa_OldSong"', el.value).then(() => renderFrame(timeline)).catch(() => {});
+      }
+    });
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => renderFrame(timeline));
+  }
+
+  // Interactive cursor barcode scanner!
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (W / rect.width);
+    const my = (e.clientY - rect.top) * (H / rect.height);
+    if (my >= 780 && my <= 990 && mx >= 325 && mx <= 755) {
+      manualScanX = Math.max(0, Math.min(1, (mx - 325) / 430));
+    } else {
+      manualScanX = null;
+    }
+  });
+  canvas.addEventListener('pointerleave', () => { manualScanX = null; });
+
+  // Pause initially at 13.2s? Let's keep it gently animating on the finished cover frame by pausing timeline=13.2 until user hits replay, OR gently looping!
+  playing = false;
+  btnPlayPause.textContent = '▶ 播放';
+  btnPlayPause.classList.remove('active');
+  scrubber.value = timeline.toFixed(2);
+  timeReadout.textContent = `${timeline.toFixed(1)}s / ${DURATION.toFixed(1)}s`;
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
